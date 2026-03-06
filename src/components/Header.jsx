@@ -1,5 +1,5 @@
+import { Link } from "react-router-dom";
 //import "./Header.css"; styling add later
-
 
 function Header() {
 	return (
@@ -7,9 +7,9 @@ function Header() {
 			<div className="header-container">
 				<h1 className="logo">Event Planner</h1>
 				<nav className="nav">
-					<a href="#dashboard">Dashboard</a>
-					<a href="#add-event">Add Event</a>
-					<a href="#help">Help</a>
+					<Link to="/dashboard">Dashboard</Link>
+					<Link to="/add-event">Add Event</Link>
+					<Link to="/help">Help</Link>
 				</nav>
 			</div>
 		</header>
