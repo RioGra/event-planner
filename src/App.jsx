@@ -6,37 +6,40 @@ import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import AddEvent from "./pages/AddEvent";
 import Help from "./pages/Help";
+import { EventProvider } from "./context/EventContext";
 
 function App() {
 	return (
 		<BrowserRouter>
-			<div className="App">
-				<Header />
-				<div className="content">
-					<Routes>
-						<Route
-							path="/"
-							element={<Dashboard />}
-						/>
-						<Route
-							path="/register"
-							element={<Register />}
-						/>
-						<Route
-							path="/login"
-							element={<Login />}
-						/>
-						<Route
-							path="/add-event"
-							element={<AddEvent />}
-						/>
-						<Route
-							path="/help"
-							element={<Help />}
-						/>
-					</Routes>
+			<EventProvider>
+				<div className="App">
+					<Header />
+					<div className="content">
+						<Routes>
+							<Route
+								path="/dashboard"
+								element={<Dashboard />}
+							/>
+							<Route
+								path="/register"
+								element={<Register />}
+							/>
+							<Route
+								path="/login"
+								element={<Login />}
+							/>
+							<Route
+								path="/add-event"
+								element={<AddEvent />}
+							/>
+							<Route
+								path="/help"
+								element={<Help />}
+							/>
+						</Routes>
+					</div>
 				</div>
-			</div>
+			</EventProvider>
 		</BrowserRouter>
 	);
 }
