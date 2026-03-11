@@ -1,13 +1,58 @@
+// import necessary hooks and context
+import { useState } from "react"; // for managing form input state
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+
 function Register() {
+	// Get navigate function to redirect users to other pages
+	const navigate = useNavigate();
+
+	// Get register function from AuthContext to save new users
+	const { register } = useAuth();
+
+	// Create state to store form input values as user types
+	const [formData, setFormData] = useState({
+		name: "",
+		email: "",
+		username: "",
+		password: "",
+	});
+
+	// handleChange function runs every time user types in an input field and updates formData state
+	const handleChange = (e) => {
+		setFormData({
+			...formData, // Keep existing form data
+			[e.target.name]: e.target.value, // Update only the field that changed
+		});
+	};
+
+	// handleSubmit function runs when user clicks Register button
+	const handleSubmit = (e) => {
+		e.preventDefault();
+
+		const result = register(formData); //Save user to AuthContext
+		//If registration successful, show message and go to login page
+		if (result.success) {
+			alert(result.message);
+			navigate("/login"); // Redirect to login page
+		}
+	};
+
 	return (
 		<div className="register-page">
 			<h2>Create Account</h2>
-			<form>
+			
+			{/* Form submission triggers handleSubmit function*/}
+			<form onSubmit={handleSubmit}>
 				<div>
 					<label>Name:</label>
 					<input
 						type="text"
+						name="name"
+						value={formData.name}
+						onChange={handleChange}
 						placeholder="Enter your name"
+						required
 					/>
 				</div>
 
@@ -15,7 +60,11 @@ function Register() {
 					<label>Email:</label>
 					<input
 						type="email"
+						name="email"
+						value={formData.email}
+						onChange={handleChange}
 						placeholder="Enter your email"
+						required
 					/>
 				</div>
 
@@ -23,7 +72,11 @@ function Register() {
 					<label>Username:</label>
 					<input
 						type="text"
+						name="username"
+						value={formData.username}
+						onChange={handleChange}
 						placeholder="Choose a username"
+						required
 					/>
 				</div>
 
@@ -31,10 +84,14 @@ function Register() {
 					<label>Password:</label>
 					<input
 						type="password"
+						name="password"
+						value={formData.password}
+						onChange={handleChange}
 						placeholder="Choose a password"
+						required
 					/>
 				</div>
-
+				{/* Submit button - triggers form onSubmit */}
 				<button type="submit">Register</button>
 			</form>
 		</div>

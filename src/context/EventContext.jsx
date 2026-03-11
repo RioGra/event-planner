@@ -52,7 +52,7 @@ export function EventProvider({ children }) {
 			),
 		);
 	};
-
+// Provide events and functions to children components
 	return (
 		<EventContext.Provider
 			value={{ events, addEvent, deleteEvent, updateEvent }}
