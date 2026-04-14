@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import logo from "../assets/spa-stones.png";
 
 function Login() {
 	// Get navigate function to redirect user after successful login
@@ -38,44 +39,66 @@ function Login() {
 		}
 	};
 
-	return (
-		<div className="login-page">
-			<h2>Login</h2>
 
-			{/* Form triggers handleSubmit when submitted */}
-			<form onSubmit={handleSubmit}>
-				<div>
-					<label>Email or Username:</label>
-					<input
-						type="text"
-						name="username"
-						value={formData.username}
-						onChange={handleChange}
-						placeholder="Enter your email or username"
-						required
-					/>
-				</div>
-
-				<div>
-					<label>Password:</label>
-					<input
-						type="password"
-						name="password"
-						value={formData.password}
-						onChange={handleChange}
-						placeholder="Enter your password"
-						required
-					/>
-				</div>
-
-				<button type="submit">Login</button>
-			</form>
-			{/* Link to register page for new users */}
-			<p>
-				Don't have an account? <a href="/register">Register here</a>
-			</p>
+        
+return (
+  <div className="login-page">
+    <div className="login-card">
+      {/* LEFT SIDE - Image/Illustration */}
+      <div className="login-left">
+        <div className="login-illustration">
+			  <h1>Welcome Back!</h1>
+          <img src={logo} alt="Logo" className="login-logo" />
+          <p>Plan your events with ease and intention</p>
+        </div>
 		</div>
-	);
+      
+
+      {/* RIGHT SIDE - Login Form */}
+      <div className="login-right">
+        <h2>Login</h2>
+
+        <form onSubmit={handleSubmit}>
+          <div>
+            <label>Email or Username:</label>
+            <input
+              type="text"
+			  name = "username"
+			  value={formData.username}
+			  onChange={handleChange}
+			  placeholder="Enter your email or username"
+			  required
+			/>
+		  </div>
+          <div>
+            <label>Password:</label>
+            <input
+              type="password"
+              name="password"
+              value={formData.password}
+              onChange={handleChange}
+              placeholder="Enter your password"
+              required
+            />
+          </div>
+
+          <button type="submit">Login</button>
+        </form>
+
+        <p className="register-link">
+          Don't have an account? <a href="/register">Register here</a>
+        </p>
+      </div>
+    </div>
+    {/* Footer */}
+    <footer className="footer">
+      <div className="footer-bottom">
+        <p>© 2026 Event Planner | Developed by Gráinne Riordan | React Capstone Project</p>
+      </div>
+    </footer>
+  </div>
+
+);
 }
 
 export default Login;

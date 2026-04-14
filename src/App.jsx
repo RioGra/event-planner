@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import "./App.css";
 import Header from "./components/Header";
+import Home from "./pages/Home";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
@@ -18,6 +18,7 @@ function App() {
 						<Header />
 						<div className="content">
 							<Routes>
+								<Route path="/" element={<Home />} />
 								<Route
 									path="/dashboard"
 									element={<Dashboard />}
@@ -31,7 +32,7 @@ function App() {
 									element={<Login />}
 								/>
 								<Route
-									path="/add-event"
+									path="/add-event/:id?"
 									element={<AddEvent />}
 								/>
 								<Route

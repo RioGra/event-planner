@@ -1,7 +1,8 @@
 // import necessary hooks and context
 import { useState } from "react"; // for managing form input state
-import { useNavigate } from "react-router-dom";
+import { UNSAFE_useFogOFWarDiscovery, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import logo from "../assets/spa-stones.png";
 
 function Register() {
 	// Get navigate function to redirect users to other pages
@@ -40,6 +41,9 @@ function Register() {
 
 	return (
 		<div className="register-page">
+        <div className="register-card">
+
+<div className="register-left"> 
 			<h2>Create Account</h2>
 			
 			{/* Form submission triggers handleSubmit function*/}
@@ -94,7 +98,28 @@ function Register() {
 				{/* Submit button - triggers form onSubmit */}
 				<button type="submit">Register</button>
 			</form>
+ <p className="login-link">
+          Already have an account? <a href="/login">Login here</a>
+        </p>
+      </div>
+
+      {/* RIGHT SIDE - Image/Illustration */}
+      <div className="register-right">
+        <div className="register-illustration">
+          <h1>Join Us!</h1>
+          <img src={logo} alt="Spa Stones" className="register-logo" />
+          <p>Start planning your perfect events</p>
 		</div>
+	</div>
+	</div>
+		
+	{/* Footer */}
+	<footer className="footer">
+		<div className="footer-bottom">
+			<p>© 2026 Event Planner | Developed by Gráinne Riordan | React Capstone Project</p>
+		</div>
+	</footer>
+</div>
 	);
 }
 

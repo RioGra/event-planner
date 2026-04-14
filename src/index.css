@@ -1,68 +1,2541 @@
+/* =============================================
+   EVENT PLANNER - MAIN STYLESHEET
+   Desktop-First Design Approach
+   =============================================
+   
+   TABLE OF CONTENTS:
+   
+   1. CSS CUSTOM PROPERTIES (Lines 15-30)
+      - Text colors
+      - Background colors
+      - Year view color blocks
+      - Borders & dividers
+      - Effects & shadows
+   
+   2. GLOBAL STYLES & RESETS (Lines 32-55)
+      - Universal reset
+      - Body defaults
+      - Heading styles
+   
+   3. NAVIGATION COMPONENT (Lines 57-110)
+      - Fixed navbar
+      - Logo styles
+      - Nav links
+      - Login/Register buttons
+   
+   4. DASHBOARD PAGE (Lines 112-584)
+      - Page container & layout
+      - Statistics cards
+      - View toggle buttons
+      - Year view calendar
+      - Month view calendar
+      - Event cards
+      - Today's events section
+   
+   5. ADD EVENT PAGE (Lines 586-785)
+      - Gradient form container
+      - Form inputs & layout
+      - Date picker section
+      - Color picker
+      - Hero image background
+   
+   6. REGISTER PAGE (Lines 787-873)
+      - Split-screen card layout
+      - Form section
+      - Illustration section
+   
+   7. LOGIN PAGE (Lines 875-1556)
+      - Split-screen card layout
+      - Form section
+      - Illustration section
+      - Authentication links
+   
+   8. HOME/LANDING PAGE (Lines 967-1077)
+      - Hero section
+      - Features list
+      - Call-to-action button
+      - Decorative logo elements
+   
+   9. HELP PAGE (Lines 1558-1706)
+      - Content grid layout
+      - Getting started card
+      - Feature sections
+      - Hero image background
+   
+   10. FOOTER COMPONENT (Lines 1708-1856)
+       - Footer layout
+       - Social links
+       - Custom social icons
+       - Copyright section
+   
+   11. RESPONSIVE DESIGN - MEDIA QUERIES (Lines 1858-2440)
+       - Tablet layout (max-width: 1024px)
+       - Mobile layout (max-width: 767px)
+   
+   ============================================= */
+
+/* Import Poppins Font from Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap");
+
+/* =============================================
+   1. CSS CUSTOM PROPERTIES
+   ============================================= */
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+	/* Text Colors */
+	--text-dark: #1f2937;
+	--text-light: #6b7280;
+	--text-medium: #4a5568;
+	--text-lighter: #4b5563;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+	/* Background Colors */
+	--card-white: #ffffff;
+	--btn-dark: #2d2d2d;
+	--hover-purple: #f3e8ff;
+	--bg-lavender: #e6d9ff;
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+	/* Year View Color Blocks */
+	--color-orange: #ffa07a;
+	--color-pink: #ffb3d9;
+	--color-lavender: #c9b3f5;
+	--color-sage: #a8d5ba;
+
+	/* Borders & Dividers */
+	--border-light: #d1d5db;
+	--border-gray: #e5e7eb;
+
+	/* Effects */
+	--shadow: rgba(0, 0, 0, 0.08);
+	--shadow-purple: rgba(139, 43, 226, 0.25);
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+/* =============================================
+   2. GLOBAL STYLES & RESETS
+   ============================================= */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: "Poppins", sans-serif;
 }
 
 body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+	background-color: var(--card-white);
+	color: var(--text-dark);
+	line-height: 1.6;
+	overflow-x: hidden;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+h1,
+h2,
+h3 {
+	font-weight: 700;
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+/* =============================================
+   3. NAVIGATION COMPONENT
+   ============================================= */
+
+/* Navbar - Fixed at top of viewport */
+.custom-navbar {
+	position: fixed !important;
+	top: 0 !important;
+	left: 0 !important;
+	right: 0 !important;
+	z-index: 1050 !important;
+	background: white !important;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+.navbar-logo {
+	width: 55px;
+	height: 55px;
+	margin-right: 0.75rem;
+	object-fit: contain;
+}
+
+.custom-navbar .logo {
+	font-weight: 700;
+	font-size: 2rem;
+	color: var(--text-dark);
+}
+
+/* Nav Links */
+.nav-link {
+	font-size: 1.1rem !important;
+	color: var(--text-light) !important;
+}
+
+.nav-link:hover {
+	color: var(--text-lighter) !important;
+}
+
+/* Login Button  */
+.btn-login {
+	border: 1px solid var(--border-light) !important;
+	border-radius: 10px;
+	padding: 0.4rem 1.5rem !important;
+	margin-left: 0.5rem;
+	background-color: transparent !important;
+}
+
+/* Register Button */
+.btn-register {
+	background-color: var(--btn-dark) !important;
+	color: var(--card-white) !important;
+	border-radius: 10px;
+	padding: 0.4rem 1.5rem !important;
+	margin-left: 0.5rem;
+}
+
+.btn-register:hover {
+	color: var(--card-white) !important;
+}
+
+/* DASHBOARD - Page Container------------------------------ */
+.dashboard-page {
+	padding: 10rem 2rem 3rem 2rem;
+	min-height: 100vh;
+	background: linear-gradient(
+		180deg,
+		#f7f8f9 0%,
+		#f7f8f9 35%,
+		#ffd0e8 75%,
+		#d4e8f7 100%
+	);
+	width: 100%;
+	max-width: 100%;
+	overflow-x: hidden;
+}
+/* Stat Cards Row */
+.stats-row {
+	display: flex;
+	gap: 1rem;
+	margin-bottom: 1rem;
+}
+/* View Toggle Buttons */
+.view-toggle {
+	display: flex;
+	gap: 1rem;
+	justify-content: space-between;
+	align-items: center;
+	margin: 2rem 0 1.5rem 0;
+}
+
+.view-toggle-left {
+	display: flex;
+	gap: 1rem;
+}
+
+.toggle-btn {
+	padding: 0.7rem 2rem;
+	border: none;
+	background: white;
+	color: var(--text-light);
+	border-radius: 25px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+
+.toggle-btn:hover {
+	background: var(--hover-purple);
+	transform: translateY(-2px);
+	box-shadow: 0 4px 10px var(--shadow-purple);
+}
+
+.toggle-btn-month {
+	background: #ffeef7;
+	color: var(--text-light);
+}
+
+.toggle-btn-year {
+	background: var(--hover-purple);
+	color: var(--text-light);
+}
+
+.toggle-btn.active {
+	background: #ffb894;
+	color: white;
+}
+.toggle-btn-month.active {
+	background: #ffeef7;
+	color: var(--text-light);
+	border-color: #fff5f9;
+}
+
+.toggle-btn-year.active {
+	background: var(--hover-purple);
+	color: var(--text-light);
+	border-color: var(--hover-purple);
+}
+
+/* Year View Instruction - Button-sized */
+.year-view-instruction {
+	background: #e0ebe7;
+	padding: 0.5rem 2rem;
+	padding-top: 1.65rem;
+	border-radius: 15px 15px 0 0;
+	margin-bottom: 0;
+	font-size: 1.15rem;
+	color: var(--text-light);
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	font-weight: 600;
+	width: 100%;
+}
+
+.year-view-instruction strong {
+	color: #2d3748;
+	font-weight: 600;
+	font-size: 1rem;
+}
+
+.color-key {
+	display: inline-flex;
+	gap: 1rem;
+	align-items: center;
+}
+
+.key-item {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	font-size: 1.05rem;
+}
+
+.key-dot {
+	width: 20px;
+	height: 20px;
+	border-radius: 3px;
+	display: inline-block;
+	border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Year View Styles */
+.year-view-wrapper {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+}
+.year-view-container {
+	display: flex;
+	gap: 0;
+	overflow-x: hidden;
+	padding: 1rem 0;
+	background: #e0ebe7;
+	border-radius: 0 0 10px 10px;
+	padding: 1.5rem;
+	width: 100%;
+	max-width: 100%;
+}
+.year-month-column {
+	flex: 1;
+	min-width: 120px;
+	flex-shrink: 0;
+	border-right: 1px solid var(--border-light);
+}
+.year-month-column:last-child {
+	border-right: none;
+}
+.year-month-header {
+	font-weight: 700;
+	font-size: 1rem;
+	color: #c1c5c9;
+	text-align: center;
+	padding: 0.5rem;
+	border-bottom: 2px solid #8b2be2;
+	background: #f9fafb;
+}
+.year-dates {
+	display: flex;
+	flex-direction: column;
+}
+.year-date {
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+	gap: 0.2rem;
+	padding: 0.35rem 0.5rem;
+	font-size: 1.1rem;
+	color: var(--text-light);
+	font-weight: 500;
+	border-bottom: 1px solid var(--border-gray);
+	min-height: 28px;
+	transition: background-color 0.3s ease;
+}
+.year-date:hover {
+	transform: translateX(2px);
+	box-shadow: 0 4px 10px var(--shadow-purple);
+}
+.year-date.weekend {
+	background-color: var(--hover-purple);
+}
+
+/* Color blocking classes - higher specificity than weekend */
+.year-date.color-orange {
+	background-color: var(--color-orange) !important;
+}
+.year-date.color-pink {
+	background-color: var(--color-pink) !important;
+}
+.year-date.color-lavender {
+	background-color: var(--color-lavender) !important;
+}
+.year-date.color-sage {
+	background-color: var(--color-sage) !important;
+}
+.year-date.year-today {
+	background-color: #d9e8f2 !important;
+	border-left: 4px solid #7fb3d5;
+	font-weight: bold;
+}
+.year-date.year-today .day-number {
+	color: var(--text-dark);
+	font-weight: 700;
+}
+.year-date.year-today .day-name {
+	color: var(--text-dark);
+	font-weight: 600;
+}
+.day-number {
+	font-weight: 600;
+	color: var(--text-light);
+	min-width: 1.5rem;
+	text-align: center;
+	font-size: 1rem;
+}
+.day-name {
+	font-size: 0.95rem;
+	color: var(--text-light);
+	font-weight: 500;
+}
+.day-name.weekend-day {
+	font-weight: 700;
+	color: var(--text-light);
+}
+.year-event-dot {
+	color: var(--text-light);
+	font-weight: 900;
+	margin-left: 0.25rem;
+	font-size: 1rem;
+}
+
+/* Month-specific colors - Alternating pattern */
+.month-0 .year-month-header,
+.month-2 .year-month-header,
+.month-4 .year-month-header,
+.month-6 .year-month-header,
+.month-8 .year-month-header,
+.month-10 .year-month-header {
+	background: #bfdbfe;
+	color: var(--text-light);
+}
+
+.month-1 .year-month-header,
+.month-3 .year-month-header,
+.month-5 .year-month-header,
+.month-7 .year-month-header,
+.month-9 .year-month-header,
+.month-11 .year-month-header {
+	background: #eff6ff;
+	color: var(--text-light);
+}
+/* Matching weekend colors - Alternating pattern */
+.month-0 .year-date.weekend,
+.month-2 .year-date.weekend,
+.month-4 .year-date.weekend,
+.month-6 .year-date.weekend,
+.month-8 .year-date.weekend,
+.month-10 .year-date.weekend {
+	background: #bfdbfe;
+}
+
+.month-1 .year-date.weekend,
+.month-3 .year-date.weekend,
+.month-5 .year-date.weekend,
+.month-7 .year-date.weekend,
+.month-9 .year-date.weekend,
+.month-11 .year-date.weekend {
+	background: #eff6ff;
+}
+.stat-card {
+	flex: 1;
+	padding: 0.75rem;
+	border-radius: 10px;
+	text-align: center;
+	color: white;
+	box-shadow: 0 2px 6px rgba(139, 43, 226, 0.15);
+	transition: transform 0.2s ease;
+}
+.stat-card-total {
+	background: rgba(255, 238, 247, 0.85);
+	color: var(--text-light);
+}
+.stat-card-week {
+	background: rgba(247, 248, 249, 0.95);
+	color: var(--text-light);
+}
+.stat-card-today {
+	background: rgba(127, 179, 213, 0.3);
+	color: var(--text-light);
+}
+.stat-card:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 4px 10px var(--shadow-purple);
+}
+.stat-number {
+	font-size: 1.8rem;
+	font-weight: 700;
+	margin-bottom: 0.25rem;
+}
+.stat-label {
+	font-size: 0.95rem;
+	font-weight: 600;
+	opacity: 0.95;
+}
+
+/* Today's Events Section */
+.today-section {
+	margin-top: 9rem;
+}
+.today-section h3 {
+	font-size: 1.2rem;
+	font-weight: 700;
+	color: var(--text-light);
+	margin-bottom: 1rem;
+}
+.today-events-list {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+.today-event-item {
+	background: #f8f9fa;
+	border-left: 4px solid var(--text-light);
+	padding: 1rem 1.25rem;
+	border-radius: 8px;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+	font-size: 1.1rem;
+	color: var(--text-light);
+}
+.today-event-item strong {
+	color: var(--text-light);
+	font-weight: 600;
+}
+.no-events {
+	color: var(--text-light);
+	font-style: italic;
+	padding: 1rem;
+	text-align: center;
+	background: rgba(247, 248, 249, 0.95);
+	border-radius: 12px;
+}
+
+/* Upcoming This Week Section */
+.upcoming-section {
+	margin-top: 5rem;
+}
+
+.upcoming-section h3 {
+	font-size: 1.2rem;
+	font-weight: 700;
+	color: var(--text-light);
+	margin-bottom: 1rem;
+}
+
+.upcoming-list {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.upcoming-item {
+	background: #f8f9fa;
+	padding: 1rem 1.25rem;
+	border-radius: 6px;
+	font-size: 1.1rem;
+	color: var(--text-light);
+	border-left: 4px solid var(--text-light);
+}
+
+/* Quick Add Event Button */
+.quick-add-btn {
+	padding: 0.7rem 2rem;
+	background: #d9e8f2;
+	color: #4a5568;
+	border: 2px solid #d9e8f2;
+	border-radius: 25px;
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+
+.quick-add-btn:hover {
+	background: #c4dcea;
+	border-color: #c4dcea;
+	transform: translateY(-2px);
+	box-shadow: 0 4px 10px var(--shadow-purple);
+	color: #4a5568;
+}
+
+/* DASHBOARD - Event Cards */
+.event-card {
+	background: white !important;
+	border-left: 4px solid var(--text-light) !important;
+	border-radius: 10px !important;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+	margin-bottom: 1.25rem;
+	transition: all 0.2s ease;
+	overflow: hidden;
+}
+
+.event-card:hover {
+	transform: translateX(4px);
+	box-shadow: 0 4px 10px var(--shadow-purple);
+	border-left-color: #8b2be2;
+}
+
+.event-card .card-body {
+	padding: 1.25rem !important;
+}
+
+.event-card .card-title {
+	font-weight: 700;
+	font-size: 1.25rem;
+	color: var(--text-light) !important;
+	margin-bottom: 0.75rem !important;
+}
+
+.event-card .card-text {
+	margin-bottom: 0.25rem;
+	color: var(--text-light) !important;
+	font-size: 1.1rem;
+	line-height: 1.5;
+}
+
+.event-card .card-text strong {
+	color: var(--text-light);
+	font-weight: 600;
+}
+
+.event-card-buttons {
+	display: flex;
+	gap: 0.75rem;
+	margin-top: 1rem;
+	padding-top: 0.75rem;
+	border-top: 1px solid #f3f4f6;
+}
+
+.btn-edit,
+.btn-delete {
+	flex: 1;
+	padding: 0.5rem 1rem;
+	border: none;
+	border-radius: 6px;
+	font-size: 0.85rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all 0.2s ease;
+	text-align: center;
+	text-decoration: none;
+}
+
+.btn-edit {
+	background: #d9e8f2;
+	color: var(--text-dark);
+}
+
+.btn-edit:hover {
+	background: #c4dcea;
+	transform: translateY(-2px);
+	box-shadow: 0 4px 10px var(--shadow-purple);
+	color: var(--text-dark);
+}
+
+.btn-delete {
+	background: #e0ebe7;
+	color: var(--text-dark);
+	border: 1px solid #c8ddd5;
+}
+
+.btn-delete:hover {
+	background: #d0e1db;
+	color: var(--text-dark);
+	border-color: #b8cfc7;
+	transform: translateY(-2px);
+	box-shadow: 0 4px 10px var(--shadow-purple);
+}
+
+/* Add Event Page - Gradient Form */
+.add-event-page {
+	padding-top: 3rem;
+	min-height: 100vh;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	background: linear-gradient(180deg, #e8e5f2 0%, #d4e8f7 50%, #d1f4e0 100%);
+	overflow-x: hidden;
+	position: relative;
+}
+
+.add-event-container {
+	display: flex;
+	width: 100%;
+	justify-content: flex-start;
+	align-items: center;
+	margin: 6rem auto 3rem;
+	padding: 0 2rem;
+	position: relative;
+}
+
+/* Form Section */
+.add-event-form-section {
+	max-width: 700px;
+	width: 100%;
+	background: white;
+	padding: 2.5rem;
+	border-radius: 30px;
+	box-shadow: 0 8px 24px rgba(99, 102, 241, 0.2);
+	position: relative;
+	z-index: 10;
+	margin-left: 28rem;
+}
+
+.add-event-form-section h2 {
+	font-size: 2.5rem;
+	font-weight: 700;
+	text-align: center;
+	margin-bottom: 2rem;
+	color: var(--text-dark);
+}
+
+.add-event-form-section form {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+}
+
+.add-event-form-section form > div {
+	margin-bottom: 1.5rem;
+	display: flex;
+	flex-direction: column;
+}
+
+.add-event-form-section label {
+	font-weight: 600;
+	color: var(--text-dark);
+	margin-bottom: 0.5rem;
+	font-size: 1rem;
+}
+
+.add-event-form-section input,
+.add-event-form-section textarea {
+	width: 100%;
+	padding: 0.75rem;
+	border: 2px solid rgba(138, 43, 226, 0.3);
+	border-radius: 10px;
+	font-size: 1rem;
+	font-family: "Poppins", sans-serif;
+	background-color: white;
+	transition: all 0.3s ease;
+}
+
+.add-event-form-section input:focus,
+.add-event-form-section textarea:focus {
+	outline: none;
+	border-color: #8b2be2;
+	background-color: white;
+	box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.1);
+}
+
+/* Date Row - Side by Side */
+.add-event-form-section .date-row {
+	display: flex;
+	flex-direction: row;
+	gap: 1rem;
+	margin-bottom: 1.5rem;
+}
+
+.date-field {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+}
+
+.date-field label {
+	font-weight: 600;
+	color: var(--text-dark);
+	margin-bottom: 0.5rem;
+	font-size: 1rem;
+}
+
+.date-field input {
+	width: 100%;
+	padding: 0.75rem;
+	border: 2px solid rgba(138, 43, 226, 0.3);
+	border-radius: 10px;
+	font-size: 1rem;
+	transition: all 0.3s ease;
+}
+
+.date-field input:focus {
+	outline: none;
+	border-color: #8b2be2;
+	background-color: white;
+	box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.1);
+}
+
+.add-event-form-section button {
+	width: 100%;
+	padding: 1rem;
+	background-color: var(--btn-dark);
+	color: var(--card-white);
+	border: none;
+	border-radius: 15px;
+	font-size: 1.2rem;
+	font-weight: 500;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+	margin-top: 0.5rem;
+}
+
+.add-event-form-section button:hover {
+	background-color: var(--btn-dark);
+	transform: translateY(-2px);
+	box-shadow: 0 8px 20px rgba(255, 20, 147, 0.4);
+}
+
+.checkbox-label {
+	display: flex;
+	align-items: center;
+	gap: 0.8rem;
+	font-size: 1.1rem;
+	font-weight: 600;
+	color: #4a5568;
+	cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+	width: 20px;
+	height: 20px;
+	cursor: pointer;
+	accent-color: #ffb894;
+}
+
+/* Inline color picker for date-row layout */
+.color-picker-inline {
+	margin-top: 0.5rem;
+}
+
+.color-picker-inline select {
+	width: 100%;
+	padding: 0.75rem;
+	border-radius: 8px;
+	border: 2px solid #ffc9e0;
+	background: white;
+	font-size: 1rem;
+	color: #4a5568;
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+
+.color-picker-inline select:focus {
+	outline: none;
+	border-color: #ffb894;
+	box-shadow: 0 0 0 3px rgba(255, 184, 148, 0.2);
+}
+
+/* Hero Image - HUGE Background Layer */
+.add-event-hero-section {
+	position: fixed;
+	right: -250px;
+	top: 80px;
+	bottom: 80px;
+	z-index: 0;
+	pointer-events: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+	clip-path: inset(0);
+}
+
+.add-event-hero-image {
+	width: 2200px;
+	height: 2200px;
+	opacity: 0.95;
+	object-fit: contain;
+}
+/* Register Page - Gradient Form */
+.register-page {
+	min-height: 100vh;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	align-items: center;
+	position: relative;
+	background: linear-gradient(
+		180deg,
+		#f7f8f9 0%,
+		#f7f8f9 35%,
+		#ffd0e8 75%,
+		#ff8850 100%
+	);
+	overflow: hidden;
+}
+
+.register-page h2 {
+	font-size: 2.5rem;
+	font-weight: 700;
+	text-align: center;
+	margin-bottom: 2rem;
+	color: var(--text-dark);
+}
+
+.register-page form {
+	max-width: 600px;
+	margin: 0 auto;
+	padding: 2.5rem;
+	display: flex;
+	flex-direction: column;
+}
+
+.register-page form > div {
+	margin-bottom: 1.5rem;
+	display: flex;
+	flex-direction: column;
+}
+
+.register-page label {
+	font-weight: 600;
+	color: var(--text-dark);
+	margin-bottom: 0.5rem;
+	font-size: 1rem;
+}
+
+.register-page input,
+.add-event-page textarea {
+	width: 100%;
+	padding: 0.75rem;
+	border: 2px solid rgba(255, 255, 255, 0.8);
+	border-radius: 10px;
+	font-size: 1rem;
+	font-family: "Poppins", sans-serif;
+	background-color: rgba(255, 255, 255, 0.9);
+	transition: all 0.3s ease;
+}
+
+.register-page input:focus,
+.register-page textarea:focus {
+	outline: none;
+	border-color: var(--accent-primary);
+	background-color: white;
+}
+
+.register-page button {
+	width: 100%;
+	padding: 1rem;
+	background-color: var(--btn-dark);
+	color: var(--card-white);
+	border: none;
+	border-radius: 15px;
+	font-size: 1.1rem;
+	font-weight: 700;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.add-event-page button:hover {
+	background-color: var(--btn-dark);
+	color: var(--card-white);
+	transform: translateY(-2px);
+	box-shadow: 0 8px 20px rgba(255, 20, 147, 0.4);
+}
+
+/* Login Page - Gradient Form */
+.login-page {
+	padding-top: 3rem;
+	min-height: 100vh;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	align-items: center;
+	position: relative;
+	background: linear-gradient(180deg, #e8e5f2 0%, #d4e8f7 50%, #d1f4e0 100%);
+	overflow: hidden;
+}
+
+.login-page h2 {
+	font-size: 2rem;
+	font-weight: 700;
+	color: white;
+	margin-bottom: 2rem;
+	z-index: 2;
+}
+.login-page form {
+	max-width: 450px;
+	width: 100%;
+	background: var(--card-white);
+	padding: 2.5rem;
+	border-radius: 30px;
+	box-shadow: 0 12px 40px rgba(138, 43, 226, 0.3);
+	display: flex;
+	flex-direction: column;
+	z-index: 2;
+}
+
+.login-page form > div {
+	margin-bottom: 1.5rem;
+}
+
+.login-page label {
+	font-weight: 600;
+	color: var(--text-dark);
+	margin-bottom: 0.5rem;
+	display: block;
+}
+
+.login-page input {
+	width: 100%;
+	padding: 0.75rem;
+	border: 2px solid rgba(138, 43, 226, 0.3);
+	border-radius: 10px;
+	font-size: 1rem;
+	font-family: "Poppins", sans-serif;
+	transition: all 0.3s ease;
+}
+
+.login-page input:focus {
+	outline: none;
+	border-color: #8b2be2;
+	box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.1);
+}
+
+.login-page button {
+	width: 100%;
+	padding: 1rem;
+	background: linear-gradient(135deg, #ff1493 0%, #8b2be2 100%);
+	color: white;
+	border: none;
+	border-radius: 15px;
+	font-size: 1.1rem;
+	font-weight: 700;
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+
+.login-page button:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 8px 20px hwb(328 12% 57% / 0.4);
+}
+
+.login-page > p {
+	margin-top: 1.5rem;
+	color: var(--text-dark);
+	font-weight: 500;
+	z-index: 2;
+}
+.login-page a {
+	color: #8b2be2;
+	font-weight: 700;
+	text-decoration: none;
+}
+.login-page a:hover {
+	text-decoration: underline;
+}
+/* Home/Landing Page */
+.home-page {
+	min-height: 100vh;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	background: linear-gradient(180deg, #e8e5f2 0%, #d4e8f7 50%, #d1f4e0 100%);
+	overflow-x: hidden;
+	position: relative;
+}
+
+.hero-section {
+	position: relative;
+	text-align: center;
+	padding: 3rem 2rem;
+	max-width: 800px;
+	overflow: visible;
+	margin-top: 15rem;
+	margin-bottom: 11rem;
+	flex: 1;
+}
+
+.home-logo {
+	position: absolute;
+	right: -700px;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 1100px;
+	height: 1500px;
+	object-fit: contain;
+	opacity: 0.3;
+	z-index: 0;
+	pointer-events: none;
+}
+
+.home-logo-left {
+	position: absolute;
+	left: -700px;
+	top: 50%;
+	transform: translateY(-50%) scaleX(-1);
+	width: 1100px;
+	height: 1500px;
+	object-fit: contain;
+	opacity: 0.3;
+	z-index: 0;
+	pointer-events: none;
+}
+
+.hero-section h1,
+.hero-section .tagline,
+.hero-section .get-started-btn,
+.hero-section .features {
+	position: relative;
+	z-index: 1;
+}
+
+.hero-section h1 {
+	font-size: 3rem;
+	font-weight: 700;
+	color: rgb(51, 50, 52);
+	margin-bottom: 1rem;
+	letter-spacing: 2px;
+}
+.tagline {
+	font-size: 1.2rem;
+	color: var(--text-light);
+	margin-bottom: 3rem;
+	font-weight: 400;
+}
+
+.get-started-btn {
+	display: inline-block;
+	padding: 1.2rem 3rem;
+	background: linear-gradient(135deg, #bae9ec 0%, #8cb8f6 50%, #eca6c2 100%);
+	color: white;
+	text-decoration: none;
+	border-radius: 50px;
+	font-size: 2rem;
+	font-weight: 700;
+	transition: all 0.3s ease;
+	box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+	margin-bottom: 4rem;
+}
+
+.get-started-btn:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 12px 28px rgba(99, 102, 241, 0.4);
+	color: white;
+}
+
+.features {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+	align-items: center;
+}
+.feature {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	font-size: 1.3rem;
+	color: var(--text-dark);
+}
+
+.checkmark {
+	color: #e65a1e;
+	font-weight: 400;
+	font-size: 1.5rem;
+}
+
+/* =============================================
+   9. DASHBOARD ADDITIONAL COMPONENTS
+   ============================================= */
+
+/* Dashboard header with Add Event button */
+.dashboard-header {
+	display: flex;
+	align-items: baseline;
+	gap: 2rem;
+	margin-bottom: 0;
+	max-width: 1500px;
+	margin-left: auto;
+	margin-right: auto;
+	padding-left: 2rem;
+}
+
+.dashboard-header h2 {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-bottom: 0rem;
+	color: var(--text-light);
+}
+
+.dashboard-header p {
+	font-size: 1.1rem;
+	color: var(--text-light);
+}
+/* Dashboard Container - White box with shadow */
+.dashboard-container {
+	background: white;
+	border-radius: 20px;
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+	padding: 2rem;
+	margin-bottom: 2rem;
+	max-width: 1500px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+/* Dashboard Split Layout - Calendar + Event List */
+.dashboard-content {
+	display: flex;
+	gap: 2rem;
+	margin-bottom: 2rem;
+}
+
+.calendar-panel {
+	flex: 0 0 50%;
+	background: #e0ebe7;
+	padding: 1.5rem;
+	border-radius: 20px;
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+	min-height: 600px;
+}
+
+.calendar-panel h3 {
+	font-size: 1.5rem;
+	font-weight: 700;
+	color: var(--text-light);
+	margin-bottom: 1rem;
+}
+
+/* CALENDAR GRID STYLING */
+.calendar-grid {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	gap: 0.5rem;
+	margin-top: 1rem;
+}
+
+.calendar-day-header {
+	text-align: center;
+	font-weight: bold;
+	padding: 0.75rem 0;
+	color: var(--text-light);
+	font-size: 1.05rem;
+	border-bottom: 2px solid #fff5f9;
+}
+
+.calendar-date {
+	position: relative;
+	text-align: center;
+	padding: 0.75rem;
+	border-radius: 8px;
+	background: #f8f9fa;
+	color: var(--text-light);
+	cursor: pointer;
+	transition: all 0.2s ease;
+	font-size: 1.1rem;
+}
+
+.calendar-date.empty {
+	background: transparent;
+	cursor: default;
+	pointer-events: none;
+}
+
+.calendar-date:hover {
+	background: #fff5f9;
+	transform: scale(1.05);
+	box-shadow: 0 4px 10px var(--shadow-purple);
+}
+
+.calendar-date.today {
+	background: #d9e8f2;
+	color: var(--text-light);
+	font-weight: bold;
+	box-shadow: 0 4px 8px rgba(127, 179, 213, 0.3);
+	transform: scale(1.1);
+}
+
+.calendar-date.today:hover {
+	background: #c4dcea;
+	transform: scale(1.15);
+	box-shadow: 0 4px 10px var(--shadow-purple);
+}
+
+.calendar-date.selected {
+	background: #fff5f9;
+	border: 2px solid #ffb894;
+	font-weight: bold;
+	transform: scale(1.05);
+}
+.calendar-date .event-dot {
+	width: 9px;
+	height: 9px;
+	background: #7fb3d5;
+	border-radius: 50%;
+	position: absolute;
+	bottom: 4px;
+	left: 50%;
+	transform: translateX(-50%);
+}
+.event-list-panel {
+	flex: 0 0 48%;
+	background: #e8e5f2;
+	padding: 1.5rem;
+	border-radius: 20px;
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+	min-height: 600px;
+}
+
+.event-list-panel h3 {
+	font-size: 1.5rem;
+	font-weight: 700;
+	color: var(--text-light);
+	margin-bottom: 1rem;
+}
+
+/* LOGIN SPLIT-SCREEN CARD */
+
+/* Main card container with shadow */
+.login-card {
+	display: flex;
+	width: 100%;
+	max-width: 1100px;
+	min-height: 600px;
+	background: white;
+	border-radius: 20px;
+	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+	overflow: hidden;
+	margin-top: 9rem;
+	margin-left: 2rem;
+	margin-right: 2rem;
+}
+
+/* LEFT SIDE - Image/Illustration */
+.login-left {
+	flex: 1;
+	background: linear-gradient(135deg, #e6d9ff 0%, #d9e9ff 50%, #ffe6f0 100%);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 3rem;
+	color: white;
+	min-width: 0;
+	overflow: hidden;
+}
+
+.login-illustration {
+	text-align: center;
+	position: relative;
+	width: 100%;
+	height: 100%;
+}
+
+.login-illustration h1 {
+	font-size: 2.5rem;
+	margin-bottom: 3.5rem;
+	font-weight: 700;
+	position: absolute;
+	top: -1.5rem;
+	left: 0;
+	right: 0;
+	z-index: 2;
+}
+
+.login-illustration p {
+	font-size: 1.2rem;
+	opacity: 0.9;
+	position: absolute;
+	bottom: -3rem;
+	left: 0;
+	right: 0;
+	z-index: 2;
+}
+
+/* RIGHT SIDE - Login Form */
+.login-right {
+	flex: 1;
+	padding: 3rem;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-width: 0;
+}
+
+.login-right h2 {
+	font-size: 2rem;
+	margin-bottom: 2rem;
+	color: var(--text-dark);
+	text-align: center;
+}
+.login-logo {
+	position: absolute;
+	top: 57%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 600px;
+	height: 600px;
+	opacity: 1;
+	object-fit: contain;
+	z-index: 0;
+}
+
+.login-right form {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+}
+
+.login-right form > div {
+	display: flex;
+	flex-direction: column;
+}
+
+.login-right label {
+	font-weight: 600;
+	margin-bottom: 0.5rem;
+	color: var(--text-dark);
+}
+
+.login-right input {
+	padding: 0.75rem;
+	border: 2px solid rgba(138, 43, 226, 0.3);
+	border-radius: 10px;
+	font-size: 1rem;
+	transition: all 0.3s ease;
+}
+
+.login-right input:focus {
+	outline: none;
+	border-color: #8b2be2;
+	box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.1);
+}
+.login-right button {
+	padding: 1rem;
+	background: var(--btn-dark);
+	color: var(--card-white);
+	border: none;
+	border-radius: 15px;
+	font-size: 1.2rem;
+	font-weight: 500;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	margin-top: 0.5rem;
+}
+
+.login-right button:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 8px 20px rgba(255, 20, 147, 0.4);
+}
+
+.register-link {
+	text-align: center;
+	margin-top: 1.5rem;
+	color: var(--text-light);
+}
+
+.register-link a {
+	color: var(--btn-dark);
+	text-decoration: none;
+	font-weight: 700;
+}
+
+.register-link a:hover {
+	text-decoration: underline;
+	color: var(--text-dark);
+}
+
+/* =============================================
+   7. REGISTER PAGE
+   ============================================= */
+
+/* REGISTER SPLIT-SCREEN CARD */
+.register-card {
+	display: flex;
+	width: 100%;
+	max-width: 1100px;
+	background: white;
+	border-radius: 20px;
+	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+	overflow: hidden;
+	margin-top: 9rem;
+	margin-bottom: 3rem;
+	margin-left: 2rem;
+	margin-right: 2rem;
+}
+
+/* LEFT SIDE - Form */
+.register-left {
+	flex: 1;
+	padding: 1.5rem;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-width: 0;
+}
+
+.register-left h2 {
+	font-size: 2.5rem;
+	margin-bottom: 0.8rem;
+	color: var(--text-dark);
+	text-align: center;
+}
+
+.register-left form {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 0.6rem;
+}
+
+.register-left form > div {
+	display: flex;
+	flex-direction: column;
+}
+
+.register-left label {
+	font-weight: 600;
+	margin-bottom: 0.5rem;
+	color: var(--text-dark);
+}
+
+.register-left input {
+	width: 100%;
+	padding: 0.75rem;
+	border: 2px solid rgba(138, 43, 226, 0.3);
+	border-radius: 10px;
+	font-size: 1rem;
+	background-color: white;
+	transition: all 0.3s ease;
+}
+
+.register-left input:focus {
+	outline: none;
+	border-color: #8b2be2;
+	background-color: white;
+	box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.1);
+}
+
+.register-left button {
+	width: 100%;
+	padding: 1rem;
+	background-color: var(--btn-dark);
+	color: var(--card-white);
+	border: none;
+	border-radius: 15px;
+	font-size: 1.2rem;
+	font-weight: 500;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+	margin-top: 0.5rem;
+}
+
+.register-left button:hover {
+	background-color: var(--text-dark);
+	transform: translateY(-2px);
+	box-shadow: 0 8px 20px rgba(255, 20, 147, 0.4);
+}
+/* RIGHT SIDE - Image with LAVENDER gradient */
+.register-right {
+	flex: 1;
+	background: linear-gradient(135deg, #e6d9ff 0%, #d9e9ff 50%, #ffe6f0 100%);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 1.5rem;
+	color: var(--text-dark);
+	min-width: 0;
+	overflow: hidden;
+}
+
+.register-illustration {
+	text-align: center;
+	position: relative;
+	width: 100%;
+	height: 100%;
+}
+
+.register-illustration h1 {
+	font-size: 2.5rem;
+	margin-bottom: 3.5rem;
+	font-weight: 700;
+	position: absolute;
+	top: 1.5rem;
+	left: 0;
+	right: 0;
+	z-index: 2;
+	color: var(--text-dark);
+}
+
+.register-illustration p {
+	font-size: 1rem;
+	opacity: 0.9;
+	position: absolute;
+	bottom: 1.8rem;
+	left: 0;
+	right: 0;
+	z-index: 2;
+	color: var(--text-dark);
+	font-weight: 400;
+}
+
+.register-logo {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 600px;
+	height: 600px;
+	opacity: 1;
+	object-fit: contain;
+	z-index: 0;
+}
+
+.login-link {
+	text-align: center;
+	margin-top: 1.5rem;
+	color: var(--text-light);
+}
+
+.login-link a {
+	color: #e65a1e;
+	text-decoration: none;
+	font-weight: 700;
+}
+
+.login-link a:hover {
+	text-decoration: underline;
+	color: #cc4d19;
+}
+
+/* =============================================
+   10. HELP PAGE
+   ============================================= */
+
+/* Help Page - Gradient background */
+.help-page {
+	padding-top: 8rem;
+	min-height: 100vh;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	position: relative;
+	background: linear-gradient(
+		180deg,
+		#f7f8f9 0%,
+		#f7f8f9 35%,
+		#ffd0e8 75%,
+		#ffb894 100%
+	);
+	overflow-x: hidden;
+}
+.help-container {
+	display: flex;
+	width: 100%;
+	justify-content: flex-start;
+	align-items: flex-start;
+	margin: 0 auto 3rem;
+	padding: 0 2rem;
+	position: static;
+}
+.help-content-section {
+	max-width: 1000px;
+	width: 100%;
+	position: relative;
+	z-index: 10;
+	margin: 0 auto;
+	padding-bottom: 3rem;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1.5rem;
+}
+.help-page h2 {
+	font-size: 2.5rem;
+	font-weight: 700;
+	color: var(--text-dark);
+	margin-bottom: 1rem;
+	text-align: center;
+}
+
+.help-page section {
+	background: linear-gradient(135deg, #f3effb 0%, #eff6fc 50%, #fff5f9 100%);
+	padding: 1.5rem;
+	margin-bottom: 0;
+	border-radius: 20px;
+	border: 2px solid rgba(138, 43, 226, 0.3);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+	width: 100%;
+	transform: none !important;
+	transition: none !important;
+}
+
+.getting-started-card {
+	grid-column: 1 / -1;
+	padding: 1rem 1.5rem !important;
+}
+
+.getting-started-card h2 {
+	margin-bottom: 0.5rem;
+	text-align: left;
+}
+
+.getting-started-card h3 {
+	margin-bottom: 0rem;
+	text-align: left;
+}
+
+.getting-started-card p {
+	margin-bottom: 0;
+	margin-top: 0;
+	text-align: left;
+}
+
+.help-page h3 {
+	font-size: 1.8rem;
+	color: var(--text-dark);
+	margin-bottom: 1rem;
+	font-weight: 700;
+}
+
+.help-page p {
+	font-size: 1.2rem;
+	line-height: 1.7;
+	color: var(--text-dark);
+}
+
+.help-page ul {
+	margin-top: 1rem;
+	margin-left: 0;
+	list-style: none;
+}
+
+.help-page li {
+	margin-bottom: 0.5rem;
+	color: var(--text-dark);
+	font-size: 1.2rem;
+	line-height: 1.7;
+	padding-left: 2rem;
+	position: relative;
+}
+
+.help-page li::before {
+	content: "✓";
+	color: #e65a1e;
+	font-weight: 700;
+	font-size: 1.3rem;
+	position: absolute;
+	left: 0;
+}
+
+.getting-started-card li::before {
+	content: none;
+}
+
+.getting-started-card ul {
+	list-style: disc;
+	margin-left: 2rem;
+}
+
+.getting-started-card li {
+	padding-left: 0;
+}
+
+/* Help Page Hero Image */
+.help-hero-section {
+	position: absolute;
+	right: -250px;
+	bottom: 80px;
+	z-index: 0;
+	pointer-events: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+	clip-path: inset(0);
+}
+
+.help-hero-image {
+	width: 1700px;
+	height: 1500px;
+	opacity: 0.95;
+	object-fit: contain;
+}
+
+/* =============================================
+   11. FOOTER COMPONENT
+   ============================================= */
+
+/* Footer - Site-wide footer component */
+.footer {
+	background: white;
+	width: 100%;
+	padding: 2rem 0;
+	margin-top: auto;
+	position: relative;
+	z-index: 1000;
+	box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+	flex-shrink: 0;
+}
+
+.footer-content {
+	max-width: 1200px;
+	margin: 0 auto;
+	display: flex;
+	justify-content: space-around;
+	gap: 4rem;
+	margin-bottom: 2rem;
+	padding-top: 1rem;
+}
+
+.footer-about h3 {
+	font-size: 1.3rem;
+	color: var(--text-light);
+	margin-bottom: 0.5rem;
+	font-weight: 700;
+}
+.footer-about p {
+	color: var(--text-light);
+	font-size: 0.95rem;
+}
+
+.footer-links h4 {
+	font-size: 1.1rem;
+	color: var(--text-light);
+	margin-bottom: 0.75rem;
+	font-weight: 700;
+}
+
+.social-links {
+	display: flex;
+	gap: 1.5rem;
+}
+
+.social-links a {
+	color: var(--text-light);
+	text-decoration: none;
+	font-size: 0.95rem;
+	transition: color 0.2s;
+}
+
+.social-links a:hover {
+	color: var(--text-lighter);
+}
+
+/* Social Icons - Orange Line Drawn Style */
+.social-icon {
+	display: inline-block;
+	width: 18px;
+	height: 18px;
+	border: 2px solid #e65a1e;
+	border-radius: 3px;
+	position: relative;
+	margin-right: 0.5rem;
+	vertical-align: middle;
+}
+
+.github-icon::before {
+	content: "";
+	position: absolute;
+	top: 60%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 10px;
+	height: 10px;
+	background: #e65a1e;
+	border-radius: 50%;
+}
+
+.github-icon::after {
+	content: "";
+	position: absolute;
+	top: 20%;
+	left: 50%;
+	transform: translate(-50%, 0);
+	width: 0;
+	height: 0;
+	border-left: 3px solid transparent;
+	border-right: 3px solid transparent;
+	border-bottom: 4px solid #e65a1e;
+}
+
+.linkedin-icon {
+	border-radius: 2px;
+}
+
+.linkedin-icon::before {
+	content: "in";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	color: #e65a1e;
+	font-size: 10px;
+	font-weight: 700;
+}
+
+.instagram-icon {
+	border-radius: 4px;
+}
+
+.instagram-icon::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 6px;
+	height: 6px;
+	border: 2px solid #e65a1e;
+	border-radius: 50%;
+}
+
+.instagram-icon::after {
+	content: "";
+	position: absolute;
+	top: 2px;
+	right: 2px;
+	width: 2px;
+	height: 2px;
+	background: #e65a1e;
+	border-radius: 50%;
+}
+
+.footer-bottom {
+	padding: 4rem 0 2.5rem 0;
+	text-align: center;
+}
+
+/* Add border only when footer-content exists (full footer) */
+.footer-content + .footer-bottom {
+	border-top: 1px solid var(--border-gray);
+}
+
+.footer-bottom p {
+	color: var(--text-light);
+	font-size: 0.9rem;
+	margin: 0;
+}
+
+/* =============================================
+   12. RESPONSIVE DESIGN - MEDIA QUERIES
+   Desktop-First Approach: max-width breakpoints
+   ============================================= */
+
+/* ============================================
+   TABLET LAYOUT (768px - 1024px)
+   ============================================ */
+@media (max-width: 1024px) {
+	/* Dashboard: Stack calendar and events vertically on tablets */
+	.dashboard-content {
+		flex-direction: column;
+		gap: 1.5rem;
+	}
+
+	.calendar-panel {
+		flex: 1 1 100%;
+		width: 100%;
+	}
+
+	.event-list-panel {
+		flex: 1 1 100%;
+		width: 100%;
+	}
+
+	/* Stat Cards: Keep 3 across on tablet but allow wrapping */
+	.stats-row {
+		flex-wrap: wrap;
+	}
+
+	.stat-card {
+		min-width: 150px;
+	}
+
+	/* View Toggle Buttons: Reduce padding on tablet */
+	.view-toggle {
+		gap: 0.75rem;
+		margin: 1.5rem 0 1.25rem 0;
+	}
+
+	.toggle-btn,
+	.quick-add-btn {
+		padding: 0.6rem 1.5rem;
+		font-size: 0.95rem;
+	}
+
+	/* Dashboard Header: Adjust on tablet */
+	.dashboard-header {
+		padding-left: 1rem;
+		padding-right: 1rem;
+		gap: 1.5rem;
+	}
+
+	.dashboard-header h2 {
+		font-size: 2rem;
+	}
+
+	.dashboard-header p {
+		font-size: 1rem;
+	}
+
+	/* Calendar Grid: Slight optimization for tablet */
+	.calendar-grid {
+		gap: 0.4rem;
+	}
+
+	.calendar-day-header {
+		padding: 0.6rem 0;
+		font-size: 1rem;
+	}
+
+	.calendar-date {
+		padding: 0.6rem;
+		font-size: 1rem;
+	}
+
+	/* Year View: Wrap months into rows on tablet */
+	.year-view-container {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1rem;
+		padding: 1rem;
+	}
+
+	.year-month-column {
+		border-right: none;
+		border: 1px solid var(--border-light);
+		border-radius: 8px;
+		overflow: hidden;
+	}
+
+	.year-month-header {
+		font-size: 0.95rem;
+		padding: 0.4rem;
+	}
+
+	.year-date {
+		padding: 0.3rem 0.4rem;
+		font-size: 1rem;
+	}
+
+	.day-number {
+		font-size: 0.95rem;
+	}
+
+	.day-name {
+		font-size: 0.9rem;
+	}
+
+	.year-view-instruction {
+		padding: 0.5rem 1.5rem;
+		padding-top: 1.2rem;
+		font-size: 1rem;
+	}
+
+	.key-item {
+		font-size: 0.95rem;
+	}
+
+	.key-dot {
+		width: 16px;
+		height: 16px;
+	}
+
+	/* Register Page: Adjust on tablet */
+	.register-card {
+		margin-left: 1rem;
+		margin-right: 1rem;
+	}
+
+	.register-left h2 {
+		font-size: 2rem;
+	}
+
+	.register-illustration h1 {
+		font-size: 2rem;
+	}
+
+	.register-logo {
+		width: 500px;
+		height: 500px;
+	}
+
+	/* Home Page: Adjust on tablet */
+	.hero-section {
+		margin-top: 12rem;
+		margin-bottom: 8rem;
+		padding: 2rem 1.5rem;
+	}
+
+	.hero-section h1 {
+		font-size: 2.5rem;
+	}
+
+	.tagline {
+		font-size: 1.1rem;
+	}
+
+	.get-started-btn {
+		font-size: 1.75rem;
+		padding: 1rem 2.5rem;
+	}
+
+	.home-logo {
+		right: -750px;
+		width: 1000px;
+		height: 1400px;
+	}
+
+	/* Add Event Page: Adjust on tablet */
+	.add-event-container {
+		padding: 0 1rem;
+		margin: 5rem auto 2rem;
+	}
+
+	.add-event-form-section {
+		margin-left: 10rem;
+		max-width: 600px;
+	}
+
+	.add-event-form-section h2 {
+		font-size: 2rem;
+	}
+
+	.add-event-hero-image {
+		width: 1800px;
+		height: 1800px;
+	}
+
+	/* Help Page: Adjust on tablet */
+	.help-page {
+		padding-top: 6rem;
+	}
+
+	.help-container {
+		padding: 0 1rem;
+	}
+
+	.help-content-section {
+		max-width: 900px;
+		gap: 1rem;
+	}
+
+	.help-page h2 {
+		font-size: 2rem;
+	}
+
+	.help-page h3 {
+		font-size: 1.5rem;
+	}
+
+	.help-page p,
+	.help-page li {
+		font-size: 1.1rem;
+	}
+
+	.help-hero-image {
+		width: 1400px;
+		height: 1300px;
+	}
+}
+
+/* ============================================
+   MOBILE LAYOUT (max-width: 767px)
+   ============================================ */
+@media (max-width: 767px) {
+	/* Dashboard: Full width stacking on mobile */
+	.dashboard-content {
+		flex-direction: column;
+		gap: 1rem;
+	}
+
+	.calendar-panel {
+		flex: 1 1 100%;
+		width: 100%;
+		padding: 1rem;
+	}
+
+	.event-list-panel {
+		flex: 1 1 100%;
+		width: 100%;
+		padding: 1rem;
+	}
+
+	/* Reduce dashboard container padding */
+	.dashboard-container {
+		padding: 1rem;
+	}
+
+	/* Dashboard Header: Stack vertically on mobile */
+	.dashboard-header {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.5rem;
+		padding-left: 1rem;
+		padding-right: 1rem;
+		margin-bottom: 1rem;
+	}
+
+	.dashboard-header h2 {
+		font-size: 1.75rem;
+		margin-bottom: 0;
+	}
+
+	.dashboard-header p {
+		font-size: 0.95rem;
+	}
+
+	/* Dashboard Page: Reduce padding */
+	.dashboard-page {
+		padding: 8rem 1rem 2rem 1rem;
+	}
+
+	/* Stat Cards: Stack vertically on mobile */
+	.stats-row {
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+
+	.stat-card {
+		width: 100%;
+		padding: 1rem;
+	}
+
+	/* Adjust stat card text size for mobile */
+	.stat-number {
+		font-size: 1.5rem;
+	}
+
+	.stat-label {
+		font-size: 0.9rem;
+	}
+
+	/* View Toggle Buttons: Stack vertically on mobile */
+	.view-toggle {
+		flex-direction: column;
+		gap: 0.75rem;
+		margin: 1rem 0 1rem 0;
+		align-items: stretch;
+	}
+
+	.view-toggle-left {
+		display: flex;
+		gap: 0.5rem;
+		width: 100%;
+	}
+
+	.toggle-btn {
+		flex: 1;
+		padding: 0.75rem 1rem;
+		font-size: 0.9rem;
+	}
+
+	.quick-add-btn {
+		width: 100%;
+		padding: 0.75rem 1rem;
+		font-size: 0.9rem;
+		text-align: center;
+	}
+
+	/* Calendar Grid: Optimize for mobile screens */
+	.calendar-grid {
+		gap: 0.25rem;
+		margin-top: 0.75rem;
+	}
+
+	.calendar-day-header {
+		padding: 0.5rem 0;
+		font-size: 0.85rem;
+	}
+
+	.calendar-date {
+		padding: 0.5rem 0.25rem;
+		font-size: 0.9rem;
+		border-radius: 6px;
+	}
+
+	.calendar-date.today {
+		transform: scale(1.05);
+	}
+
+	.calendar-date.today:hover {
+		transform: scale(1.08);
+	}
+
+	.calendar-date:hover {
+		transform: scale(1.03);
+	}
+
+	.calendar-date .event-dot {
+		width: 6px;
+		height: 6px;
+		bottom: 2px;
+	}
+
+	/* Year View: 2 columns on mobile for readability */
+	.year-view-container {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 0.5rem;
+		padding: 0.75rem;
+	}
+
+	.year-month-column {
+		border-right: none;
+		border: 1px solid var(--border-light);
+		border-radius: 6px;
+		overflow: hidden;
+		min-width: unset;
+	}
+
+	.year-month-header {
+		font-size: 0.85rem;
+		padding: 0.3rem 0.25rem;
+	}
+
+	.year-date {
+		padding: 0.25rem 0.3rem;
+		font-size: 0.85rem;
+		min-height: 24px;
+	}
+
+	.year-date:hover {
+		transform: translateX(1px);
+	}
+
+	.day-number {
+		font-size: 0.85rem;
+		min-width: 1.2rem;
+	}
+
+	.day-name {
+		font-size: 0.8rem;
+	}
+
+	.year-event-dot {
+		font-size: 0.85rem;
+	}
+
+	.year-view-instruction {
+		flex-direction: column;
+		align-items: flex-start;
+		padding: 0.5rem 1rem;
+		padding-top: 1rem;
+		font-size: 0.9rem;
+		gap: 0.5rem;
+	}
+
+	.color-key {
+		gap: 0.5rem;
+		flex-wrap: wrap;
+	}
+
+	.key-item {
+		font-size: 0.85rem;
+		gap: 0.2rem;
+	}
+
+	.key-dot {
+		width: 14px;
+		height: 14px;
+	}
+
+	/* Login Page: Stack vertically on mobile */
+	.login-card {
+		flex-direction: column;
+		max-width: 500px;
+	}
+
+	.login-left {
+		min-height: 200px;
+	}
+
+	.login-illustration h1 {
+		font-size: 1.8rem;
+	}
+
+	.login-illustration p {
+		font-size: 1rem;
+	}
+
+	.login-right {
+		padding: 2rem;
+	}
+
+	/* Register Page: Stack vertically on mobile */
+	.register-card {
+		flex-direction: column;
+		margin: 6rem 1rem 2rem 1rem;
+		max-width: 500px;
+	}
+
+	.register-left {
+		padding: 1.5rem;
+		order: 2;
+	}
+
+	.register-left h2 {
+		font-size: 1.75rem;
+	}
+
+	.register-right {
+		order: 1;
+		min-height: 180px;
+		padding: 1rem;
+	}
+
+	.register-illustration h1 {
+		font-size: 1.5rem;
+		margin-bottom: 2rem;
+		top: 0.5rem;
+	}
+
+	.register-illustration p {
+		font-size: 0.85rem;
+		bottom: 0.5rem;
+	}
+
+	.register-logo {
+		width: 400px;
+		height: 400px;
+	}
+
+	/* Home Page: Mobile optimization */
+	.hero-section {
+		margin-top: 8rem;
+		margin-bottom: 5rem;
+		padding: 1.5rem 1rem;
+	}
+
+	.hero-section h1 {
+		font-size: 2rem;
+		letter-spacing: 1px;
+	}
+
+	.tagline {
+		font-size: 1rem;
+		margin-bottom: 2rem;
+	}
+
+	.get-started-btn {
+		font-size: 1.5rem;
+		padding: 1rem 2rem;
+		margin-bottom: 3rem;
+	}
+
+	.feature {
+		font-size: 1.1rem;
+	}
+
+	.checkmark {
+		font-size: 1.3rem;
+	}
+
+	.home-logo {
+		display: none;
+	}
+
+	/* Add Event Page: Mobile optimization */
+	.add-event-page {
+		padding-top: 1rem;
+	}
+
+	.add-event-container {
+		padding: 0 1rem;
+		margin: 4rem auto 2rem;
+		justify-content: center;
+	}
+
+	.add-event-form-section {
+		margin-left: 0;
+		max-width: 100%;
+		padding: 1.5rem;
+		border-radius: 20px;
+	}
+
+	.add-event-form-section h2 {
+		font-size: 1.75rem;
+		margin-bottom: 1.5rem;
+	}
+
+	.add-event-form-section form > div {
+		margin-bottom: 1rem;
+	}
+
+	.date-row {
+		flex-direction: column;
+		gap: 0 !important;
+	}
+
+	.date-field {
+		margin-bottom: 1rem;
+	}
+
+	.add-event-hero-section {
+		display: none;
+	}
+
+	/* Help Page: Mobile optimization */
+	.help-page {
+		padding-top: 4rem;
+	}
+
+	.help-container {
+		padding: 0 1rem;
+	}
+
+	.help-content-section {
+		grid-template-columns: 1fr;
+		gap: 1rem;
+		max-width: 100%;
+	}
+
+	.help-page h2 {
+		font-size: 1.75rem;
+	}
+
+	.help-page h3 {
+		font-size: 1.4rem;
+	}
+
+	.help-page p,
+	.help-page li {
+		font-size: 1rem;
+	}
+
+	.help-page section {
+		padding: 1.2rem;
+	}
+
+	.help-hero-section {
+		display: none;
+	}
+
+	.footer-content {
+		flex-direction: column;
+		gap: 2rem;
+		text-align: center;
+	}
+
+	.social-links {
+		justify-content: center;
+	}
 }

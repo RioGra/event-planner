@@ -1,20 +1,66 @@
 import { Link } from "react-router-dom";
-//import "./Header.css"; styling add later
-
+import { Navbar, Nav, Container } from "react-bootstrap";
+import logo from "../assets/spa-stones.png";
 function Header() {
 	return (
-		<header className="header">
-			<div className="header-container">
-				<h1 className="logo">Event Planner</h1>
-				<nav className="nav">
-					<Link to="/login">Login</Link>
-					<Link to="/register">Register</Link>
-					<Link to="/dashboard">Dashboard</Link>
-					<Link to="/add-event">Add Event</Link>
-					<Link to="/help">Help</Link>
-				</nav>
-			</div>
-		</header>
+		<Navbar
+			bg="light"
+			expand="lg"
+			sticky="top"
+			className="custom-navbar"
+		>
+			<Container>
+				<Navbar.Brand
+					as={Link}
+					to="/"
+					className="logo"
+				>
+					<img
+						src={logo}
+						alt="Logo"
+						className="navbar-logo"
+					/>
+					Event Planner
+				</Navbar.Brand>
+				<Navbar.Toggle aria-controls="basic-navbar-nav" />
+				<Navbar.Collapse id="basic-navbar-nav">
+					<Nav className="ms-auto">
+						<Nav.Link
+							as={Link}
+							to="/dashboard"
+						>
+							Dashboard
+						</Nav.Link>
+						<Nav.Link
+							as={Link}
+							to="/add-event"
+						>
+							Add Event
+						</Nav.Link>
+						<Nav.Link
+							as={Link}
+							to="/help"
+						>
+							Help
+						</Nav.Link>
+						<Nav.Link
+							as={Link}
+							to="/login"
+							className="btn-login"
+						>
+							Login
+						</Nav.Link>
+						<Nav.Link
+							as={Link}
+							to="/register"
+							className="btn-register"
+						>
+							Register
+						</Nav.Link>
+					</Nav>
+				</Navbar.Collapse>
+			</Container>
+		</Navbar>
 	);
 }
 
