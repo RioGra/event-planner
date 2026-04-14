@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useEvents } from "../context/EventContext";
 import { Card, Row, Col } from "react-bootstrap";
 import { Link, useSearchParams } from "react-router-dom";
+import "./Dashboard.css";
 
 function Dashboard() {
 	const { events, deleteEvent } = useEvents();

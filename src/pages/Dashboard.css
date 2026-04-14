@@ -1,0 +1,662 @@
+/* =============================================
+   DASHBOARD PAGE STYLES
+   ============================================= */
+
+/* Dashboard - Main page container */
+.dashboard-page {
+	padding: 10rem 2rem 3rem 2rem;
+	min-height: 100vh;
+	background: linear-gradient(
+		180deg,
+		#f7f8f9 0%,
+		#f7f8f9 35%,
+		#ffd0e8 75%,
+		#d4e8f7 100%
+	);
+	width: 100%;
+	max-width: 100%;
+	overflow-x: hidden;
+}
+
+/* Dashboard header with Add Event button */
+.dashboard-header {
+	display: flex;
+	align-items: baseline;
+	gap: 2rem;
+	margin-bottom: 0;
+	max-width: 1500px;
+	margin-left: auto;
+	margin-right: auto;
+	padding-left: 2rem;
+}
+
+.dashboard-header h2 {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-bottom: 0rem;
+	color: var(--text-light);
+}
+
+.dashboard-header p {
+	font-size: 1.1rem;
+	color: var(--text-light);
+}
+
+/* Dashboard Container - White box with shadow */
+.dashboard-container {
+	background: white;
+	border-radius: 20px;
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+	padding: 2rem;
+	margin-bottom: 2rem;
+	max-width: 1500px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+/* Dashboard Split Layout - Calendar + Event List */
+.dashboard-content {
+	display: flex;
+	gap: 2rem;
+	margin-bottom: 2rem;
+}
+
+.calendar-panel {
+	flex: 0 0 50%;
+	background: #e0ebe7;
+	padding: 1.5rem;
+	border-radius: 20px;
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+	min-height: 600px;
+}
+
+.calendar-panel h3 {
+	font-size: 1.5rem;
+	font-weight: 700;
+	color: var(--text-light);
+	margin-bottom: 1rem;
+}
+
+.event-list-panel {
+	flex: 0 0 48%;
+	background: #e8e5f2;
+	padding: 1.5rem;
+	border-radius: 20px;
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+	min-height: 600px;
+}
+
+.event-list-panel h3 {
+	font-size: 1.5rem;
+	font-weight: 700;
+	color: var(--text-light);
+	margin-bottom: 1rem;
+}
+
+/* Stat Cards Row */
+.stats-row {
+	display: flex;
+	gap: 1rem;
+	margin-bottom: 1rem;
+}
+
+.stat-card {
+	flex: 1;
+	padding: 0.75rem;
+	border-radius: 10px;
+	text-align: center;
+	color: white;
+	box-shadow: 0 2px 6px rgba(139, 43, 226, 0.15);
+	transition: transform 0.2s ease;
+}
+
+.stat-card-total {
+	background: rgba(255, 238, 247, 0.85);
+	color: var(--text-light);
+}
+
+.stat-card-week {
+	background: rgba(247, 248, 249, 0.95);
+	color: var(--text-light);
+}
+
+.stat-card-today {
+	background: rgba(127, 179, 213, 0.3);
+	color: var(--text-light);
+}
+
+.stat-card:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 4px 10px var(--shadow-purple);
+}
+
+.stat-number {
+	font-size: 1.8rem;
+	font-weight: 700;
+	margin-bottom: 0.25rem;
+}
+
+.stat-label {
+	font-size: 0.95rem;
+	font-weight: 600;
+	opacity: 0.95;
+}
+
+/* View Toggle Buttons */
+.view-toggle {
+	display: flex;
+	gap: 1rem;
+	justify-content: space-between;
+	align-items: center;
+	margin: 2rem 0 1.5rem 0;
+}
+
+.view-toggle-left {
+	display: flex;
+	gap: 1rem;
+}
+
+.toggle-btn {
+	padding: 0.7rem 2rem;
+	border: none;
+	background: white;
+	color: var(--text-light);
+	border-radius: 25px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+
+.toggle-btn:hover {
+	background: var(--hover-purple);
+	transform: translateY(-2px);
+	box-shadow: 0 4px 10px var(--shadow-purple);
+}
+
+.toggle-btn-month {
+	background: #ffeef7;
+	color: var(--text-light);
+}
+
+.toggle-btn-year {
+	background: var(--hover-purple);
+	color: var(--text-light);
+}
+
+.toggle-btn.active {
+	background: #ffb894;
+	color: white;
+}
+
+.toggle-btn-month.active {
+	background: #ffeef7;
+	color: var(--text-light);
+	border-color: #fff5f9;
+}
+
+.toggle-btn-year.active {
+	background: var(--hover-purple);
+	color: var(--text-light);
+	border-color: var(--hover-purple);
+}
+
+/* Quick Add Event Button */
+.quick-add-btn {
+	padding: 0.7rem 2rem;
+	background: #d9e8f2;
+	color: #4a5568;
+	border: 2px solid #d9e8f2;
+	border-radius: 25px;
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+
+.quick-add-btn:hover {
+	background: #c4dcea;
+	border-color: #c4dcea;
+	transform: translateY(-2px);
+	box-shadow: 0 4px 10px var(--shadow-purple);
+	color: #4a5568;
+}
+
+/* CALENDAR GRID STYLING */
+.calendar-grid {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	gap: 0.5rem;
+	margin-top: 1rem;
+}
+
+.calendar-day-header {
+	text-align: center;
+	font-weight: bold;
+	padding: 0.75rem 0;
+	color: var(--text-light);
+	font-size: 1.05rem;
+	border-bottom: 2px solid #fff5f9;
+}
+
+.calendar-date {
+	position: relative;
+	text-align: center;
+	padding: 0.75rem;
+	border-radius: 8px;
+	background: #f8f9fa;
+	color: var(--text-light);
+	cursor: pointer;
+	transition: all 0.2s ease;
+	font-size: 1.1rem;
+}
+
+.calendar-date.empty {
+	background: transparent;
+	cursor: default;
+	pointer-events: none;
+}
+
+.calendar-date:hover {
+	background: #fff5f9;
+	transform: scale(1.05);
+	box-shadow: 0 4px 10px var(--shadow-purple);
+}
+
+.calendar-date.today {
+	background: #d9e8f2;
+	color: var(--text-light);
+	font-weight: bold;
+	box-shadow: 0 4px 8px rgba(127, 179, 213, 0.3);
+	transform: scale(1.1);
+}
+
+.calendar-date.today:hover {
+	background: #c4dcea;
+	transform: scale(1.15);
+	box-shadow: 0 4px 10px var(--shadow-purple);
+}
+
+.calendar-date.selected {
+	background: #fff5f9;
+	border: 2px solid #ffb894;
+	font-weight: bold;
+	transform: scale(1.05);
+}
+
+.calendar-date .event-dot {
+	width: 9px;
+	height: 9px;
+	background: #7fb3d5;
+	border-radius: 50%;
+	position: absolute;
+	bottom: 4px;
+	left: 50%;
+	transform: translateX(-50%);
+}
+
+/* Year View Instruction - Button-sized */
+.year-view-instruction {
+	background: #e0ebe7;
+	padding: 0.5rem 2rem;
+	padding-top: 1.65rem;
+	border-radius: 15px 15px 0 0;
+	margin-bottom: 0;
+	font-size: 1.15rem;
+	color: var(--text-light);
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	font-weight: 600;
+	width: 100%;
+}
+
+.year-view-instruction strong {
+	color: #2d3748;
+	font-weight: 600;
+	font-size: 1rem;
+}
+
+.color-key {
+	display: inline-flex;
+	gap: 1rem;
+	align-items: center;
+}
+
+.key-item {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	font-size: 1.05rem;
+}
+
+.key-dot {
+	width: 20px;
+	height: 20px;
+	border-radius: 3px;
+	display: inline-block;
+	border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Year View Styles */
+.year-view-wrapper {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+}
+
+.year-view-container {
+	display: flex;
+	gap: 0;
+	overflow-x: hidden;
+	padding: 1rem 0;
+	background: #e0ebe7;
+	border-radius: 0 0 10px 10px;
+	padding: 1.5rem;
+	width: 100%;
+	max-width: 100%;
+}
+
+.year-month-column {
+	flex: 1;
+	min-width: 120px;
+	flex-shrink: 0;
+	border-right: 1px solid var(--border-light);
+}
+
+.year-month-column:last-child {
+	border-right: none;
+}
+
+.year-month-header {
+	font-weight: 700;
+	font-size: 1rem;
+	color: #c1c5c9;
+	text-align: center;
+	padding: 0.5rem;
+	border-bottom: 2px solid #8b2be2;
+	background: #f9fafb;
+}
+
+.year-dates {
+	display: flex;
+	flex-direction: column;
+}
+
+.year-date {
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+	gap: 0.2rem;
+	padding: 0.35rem 0.5rem;
+	font-size: 1.1rem;
+	color: var(--text-light);
+	font-weight: 500;
+	border-bottom: 1px solid var(--border-gray);
+	min-height: 28px;
+	transition: background-color 0.3s ease;
+}
+
+.year-date:hover {
+	transform: translateX(2px);
+	box-shadow: 0 4px 10px var(--shadow-purple);
+}
+
+.year-date.weekend {
+	background-color: var(--hover-purple);
+}
+
+/* Color blocking classes - higher specificity than weekend */
+.year-date.color-orange {
+	background-color: var(--color-orange) !important;
+}
+
+.year-date.color-pink {
+	background-color: var(--color-pink) !important;
+}
+
+.year-date.color-lavender {
+	background-color: var(--color-lavender) !important;
+}
+
+.year-date.color-sage {
+	background-color: var(--color-sage) !important;
+}
+
+.year-date.year-today {
+	background-color: #d9e8f2 !important;
+	border-left: 4px solid #7fb3d5;
+	font-weight: bold;
+}
+
+.year-date.year-today .day-number {
+	color: var(--text-dark);
+	font-weight: 700;
+}
+
+.year-date.year-today .day-name {
+	color: var(--text-dark);
+	font-weight: 600;
+}
+
+.day-number {
+	font-weight: 600;
+	color: var(--text-light);
+	min-width: 1.5rem;
+	text-align: center;
+	font-size: 1rem;
+}
+
+.day-name {
+	font-size: 0.95rem;
+	color: var(--text-light);
+	font-weight: 500;
+}
+
+.day-name.weekend-day {
+	font-weight: 700;
+	color: var(--text-light);
+}
+
+.year-event-dot {
+	color: var(--text-light);
+	font-weight: 900;
+	margin-left: 0.25rem;
+	font-size: 1rem;
+}
+
+/* Month-specific colors - Alternating pattern */
+.month-0 .year-month-header,
+.month-2 .year-month-header,
+.month-4 .year-month-header,
+.month-6 .year-month-header,
+.month-8 .year-month-header,
+.month-10 .year-month-header {
+	background: #bfdbfe;
+	color: var(--text-light);
+}
+
+.month-1 .year-month-header,
+.month-3 .year-month-header,
+.month-5 .year-month-header,
+.month-7 .year-month-header,
+.month-9 .year-month-header,
+.month-11 .year-month-header {
+	background: #eff6ff;
+	color: var(--text-light);
+}
+
+/* Matching weekend colors - Alternating pattern */
+.month-0 .year-date.weekend,
+.month-2 .year-date.weekend,
+.month-4 .year-date.weekend,
+.month-6 .year-date.weekend,
+.month-8 .year-date.weekend,
+.month-10 .year-date.weekend {
+	background: #bfdbfe;
+}
+
+.month-1 .year-date.weekend,
+.month-3 .year-date.weekend,
+.month-5 .year-date.weekend,
+.month-7 .year-date.weekend,
+.month-9 .year-date.weekend,
+.month-11 .year-date.weekend {
+	background: #eff6ff;
+}
+
+/* Today's Events Section */
+.today-section {
+	margin-top: 9rem;
+}
+
+.today-section h3 {
+	font-size: 1.2rem;
+	font-weight: 700;
+	color: var(--text-light);
+	margin-bottom: 1rem;
+}
+
+.today-events-list {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+
+.today-event-item {
+	background: #f8f9fa;
+	border-left: 4px solid var(--text-light);
+	padding: 1rem 1.25rem;
+	border-radius: 8px;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+	font-size: 1.1rem;
+	color: var(--text-light);
+}
+
+.today-event-item strong {
+	color: var(--text-light);
+	font-weight: 600;
+}
+
+.no-events {
+	color: var(--text-light);
+	font-style: italic;
+	padding: 1rem;
+	text-align: center;
+	background: rgba(247, 248, 249, 0.95);
+	border-radius: 12px;
+}
+
+/* Upcoming This Week Section */
+.upcoming-section {
+	margin-top: 5rem;
+}
+
+.upcoming-section h3 {
+	font-size: 1.2rem;
+	font-weight: 700;
+	color: var(--text-light);
+	margin-bottom: 1rem;
+}
+
+.upcoming-list {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.upcoming-item {
+	background: #f8f9fa;
+	padding: 1rem 1.25rem;
+	border-radius: 6px;
+	font-size: 1.1rem;
+	color: var(--text-light);
+	border-left: 4px solid var(--text-light);
+}
+
+/* DASHBOARD - Event Cards */
+.event-card {
+	background: white !important;
+	border-left: 4px solid var(--text-light) !important;
+	border-radius: 10px !important;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+	margin-bottom: 1.25rem;
+	transition: all 0.2s ease;
+	overflow: hidden;
+}
+
+.event-card:hover {
+	transform: translateX(4px);
+	box-shadow: 0 4px 10px var(--shadow-purple);
+	border-left-color: #8b2be2;
+}
+
+.event-card .card-body {
+	padding: 1.25rem !important;
+}
+
+.event-card .card-title {
+	font-weight: 700;
+	font-size: 1.25rem;
+	color: var(--text-light) !important;
+	margin-bottom: 0.75rem !important;
+}
+
+.event-card .card-text {
+	margin-bottom: 0.25rem;
+	color: var(--text-light) !important;
+	font-size: 1.1rem;
+	line-height: 1.5;
+}
+
+.event-card .card-text strong {
+	color: var(--text-light);
+	font-weight: 600;
+}
+
+.event-card-buttons {
+	display: flex;
+	gap: 0.75rem;
+	margin-top: 1rem;
+	padding-top: 0.75rem;
+	border-top: 1px solid #f3f4f6;
+}
+
+.btn-edit,
+.btn-delete {
+	flex: 1;
+	padding: 0.5rem 1rem;
+	border: none;
+	border-radius: 6px;
+	font-size: 0.85rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all 0.2s ease;
+	text-align: center;
+	text-decoration: none;
+}
+
+.btn-edit {
+	background: #d9e8f2;
+	color: var(--text-dark);
+}
+
+.btn-edit:hover {
+	background: #c4dcea;
+	transform: translateY(-2px);
+	box-shadow: 0 4px 10px var(--shadow-purple);
+	color: var(--text-dark);
+}
+
+.btn-delete {
+	background: #e0ebe7;
+	color: var(--text-dark);
+	border: 1px solid #c8ddd5;
+}
+
+.btn-delete:hover {
+	background: #d0e1db;
+	color: var(--text-dark);
+	border-color: #b8cfc7;
+	transform: translateY(-2px);
+	box-shadow: 0 4px 10px var(--shadow-purple);
+}
