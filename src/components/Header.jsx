@@ -2,6 +2,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { Navbar, Nav, Container } from "react-bootstrap";
 import { useAuth } from "../context/AuthContext";
 import logo from "../assets/spa-stones.png";
+import "./Header.css";
 
 function Header() {
 	const { isLoggedIn, currentUser, logout } = useAuth();
