@@ -191,6 +191,29 @@ h3 {
 	color: var(--card-white) !important;
 }
 
+/* Logout Button */
+.btn-logout {
+	background-color: var(--btn-dark) !important;
+	color: var(--card-white) !important;
+	border-radius: 10px;
+	padding: 0.4rem 1.5rem !important;
+	margin-left: 0.5rem;
+	cursor: pointer;
+}
+
+.btn-logout:hover {
+	color: var(--card-white) !important;
+	background-color: #1a1a1a !important;
+}
+
+/* Welcome Message */
+.welcome-message {
+	color: var(--text-light);
+	font-weight: 600;
+	margin-right: 1rem;
+	font-size: 1rem;
+}
+
 /* =============================================
    4. DASHBOARD PAGE
    ============================================= */
