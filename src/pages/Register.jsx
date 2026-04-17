@@ -3,6 +3,7 @@ import { useState } from "react"; // for managing form input state
 import { UNSAFE_useFogOFWarDiscovery, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import logo from "../assets/spa-stones.png";
+import "./Register.css";
 
 function Register() {
 	// Get navigate function to redirect users to other pages

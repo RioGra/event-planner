@@ -1,0 +1,280 @@
+/* =============================================
+   LOGIN PAGE STYLES
+   ============================================= */
+
+/* Login Page - User authentication form */
+.login-page {
+	padding-top: 3rem;
+	min-height: 100vh;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	align-items: center;
+	position: relative;
+	background: linear-gradient(180deg, #e8e5f2 0%, #d4e8f7 50%, #d1f4e0 100%);
+	overflow: hidden;
+}
+
+.login-page h2 {
+	font-size: 2rem;
+	font-weight: 700;
+	color: white;
+	margin-bottom: 2rem;
+	z-index: 2;
+}
+
+.login-page form {
+	max-width: 450px;
+	width: 100%;
+	background: var(--card-white);
+	padding: 2.5rem;
+	border-radius: 30px;
+	box-shadow: 0 12px 40px rgba(138, 43, 226, 0.3);
+	display: flex;
+	flex-direction: column;
+	z-index: 2;
+}
+
+.login-page form > div {
+	margin-bottom: 1.5rem;
+}
+
+.login-page label {
+	font-weight: 600;
+	color: var(--text-dark);
+	margin-bottom: 0.5rem;
+	display: block;
+}
+
+.login-page input {
+	width: 100%;
+	padding: 0.75rem;
+	border: 2px solid rgba(138, 43, 226, 0.3);
+	border-radius: 10px;
+	font-size: 1rem;
+	font-family: "Poppins", sans-serif;
+	transition: all 0.3s ease;
+}
+
+.login-page input:focus {
+	outline: none;
+	border-color: #8b2be2;
+	box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.1);
+}
+
+.login-page button {
+	width: 100%;
+	padding: 1rem;
+	background: linear-gradient(135deg, #ff1493 0%, #8b2be2 100%);
+	color: white;
+	border: none;
+	border-radius: 15px;
+	font-size: 1.1rem;
+	font-weight: 700;
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+
+.login-page button:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 8px 20px hwb(328 12% 57% / 0.4);
+}
+
+.login-page > p {
+	margin-top: 1.5rem;
+	color: var(--text-dark);
+	font-weight: 500;
+	z-index: 2;
+}
+
+.login-page a {
+	color: #8b2be2;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.login-page a:hover {
+	text-decoration: underline;
+}
+
+/* LOGIN SPLIT-SCREEN CARD */
+
+/* Main card container with shadow */
+.login-card {
+	display: flex;
+	width: 100%;
+	max-width: 1100px;
+	min-height: 600px;
+	background: white;
+	border-radius: 20px;
+	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+	overflow: hidden;
+	margin-top: 9rem;
+	margin-left: 2rem;
+	margin-right: 2rem;
+}
+
+/* LEFT SIDE - Image/Illustration */
+.login-left {
+	flex: 1;
+	background: linear-gradient(135deg, #e6d9ff 0%, #d9e9ff 50%, #ffe6f0 100%);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 3rem;
+	color: white;
+	min-width: 0;
+	overflow: hidden;
+}
+
+.login-illustration {
+	text-align: center;
+	position: relative;
+	width: 100%;
+	height: 100%;
+}
+
+.login-illustration h1 {
+	font-size: 2.5rem;
+	margin-bottom: 3.5rem;
+	font-weight: 700;
+	position: absolute;
+	top: -1.5rem;
+	left: 0;
+	right: 0;
+	z-index: 2;
+}
+
+.login-illustration p {
+	font-size: 1.2rem;
+	opacity: 0.9;
+	position: absolute;
+	bottom: -3rem;
+	left: 0;
+	right: 0;
+	z-index: 2;
+}
+
+/* RIGHT SIDE - Login Form */
+.login-right {
+	flex: 1;
+	padding: 3rem;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-width: 0;
+}
+
+.login-right h2 {
+	font-size: 2rem;
+	margin-bottom: 2rem;
+	color: var(--text-dark);
+	text-align: center;
+}
+
+.login-logo {
+	position: absolute;
+	top: 57%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 600px;
+	height: 600px;
+	opacity: 1;
+	object-fit: contain;
+	z-index: 0;
+}
+
+.login-right form {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+}
+
+.login-right form > div {
+	display: flex;
+	flex-direction: column;
+}
+
+.login-right label {
+	font-weight: 600;
+	margin-bottom: 0.5rem;
+	color: var(--text-dark);
+}
+
+.login-right input {
+	padding: 0.75rem;
+	border: 2px solid rgba(138, 43, 226, 0.3);
+	border-radius: 10px;
+	font-size: 1rem;
+	transition: all 0.3s ease;
+}
+
+.login-right input:focus {
+	outline: none;
+	border-color: #8b2be2;
+	box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.1);
+}
+
+.login-right button {
+	padding: 1rem;
+	background: var(--btn-dark);
+	color: var(--card-white);
+	border: none;
+	border-radius: 15px;
+	font-size: 1.2rem;
+	font-weight: 500;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	margin-top: 0.5rem;
+}
+
+.login-right button:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 8px 20px rgba(255, 20, 147, 0.4);
+}
+
+.register-link {
+	text-align: center;
+	margin-top: 1.5rem;
+	color: var(--text-light);
+}
+
+.register-link a {
+	color: var(--btn-dark);
+	text-decoration: none;
+	font-weight: 700;
+}
+
+.register-link a:hover {
+	text-decoration: underline;
+	color: var(--text-dark);
+}
+
+/* =============================================
+   RESPONSIVE DESIGN - MOBILE
+   ============================================= */
+
+@media (max-width: 767px) {
+	/* Login Page: Stack vertically on mobile */
+	.login-card {
+		flex-direction: column;
+		max-width: 500px;
+	}
+
+	.login-left {
+		min-height: 200px;
+	}
+
+	.login-illustration h1 {
+		font-size: 1.8rem;
+	}
+
+	.login-illustration p {
+		font-size: 1rem;
+	}
+
+	.login-right {
+		padding: 2rem;
+	}
+}

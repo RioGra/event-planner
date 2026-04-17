@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import logo from "../assets/spa-stones.png";
+import "./Home.css";
 
 function Home() {
 	return (
@@ -15,24 +16,24 @@ function Home() {
 					alt="Event Planner Logo"
 					className="home-logo-left"
 				/>
-			<h1>
-				Organisation
-				<br />
-				at your fingertips!
-			</h1>
-			<p className="tagline">
-				Plan with intention, not overwhelm. Our intuitive event planner brings
-				clarity and calm to your days — all in one beautiful, seamless space
-			</p>
+				<h1>
+					Organisation
+					<br />
+					at your fingertips!
+				</h1>
+				<p className="tagline">
+					Plan with intention, not overwhelm. Our intuitive event planner brings
+					clarity and calm to your days — all in one beautiful, seamless space
+				</p>
 
-			<Link
-				to="/add-event"
-				className="get-started-btn"
-			>
-				Create your first event
-			</Link>
+				<Link
+					to="/add-event"
+					className="get-started-btn"
+				>
+					Create your first event
+				</Link>
 
-			<div className="features">
+				<div className="features">
 					<div className="feature">
 						<span className="checkmark">✓</span>
 						<span>Create Events</span>

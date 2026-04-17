@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useEvents } from "../context/EventContext";
 import logo from "../assets/spa-stones.png";
+import "./AddEvent.css";
 
 // AddEvent component for adding new events
 function AddEvent() {

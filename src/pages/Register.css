@@ -1,0 +1,252 @@
+/* =============================================
+   REGISTER PAGE STYLES
+   ============================================= */
+
+/* Register Page - User registration form */
+.register-page {
+	min-height: 100vh;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	align-items: center;
+	position: relative;
+	background: linear-gradient(
+		180deg,
+		#f7f8f9 0%,
+		#f7f8f9 35%,
+		#ffd0e8 75%,
+		#ff8850 100%
+	);
+	overflow: hidden;
+}
+
+/* REGISTER SPLIT-SCREEN CARD */
+.register-card {
+	display: flex;
+	width: 100%;
+	max-width: 1100px;
+	background: white;
+	border-radius: 20px;
+	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+	overflow: hidden;
+	margin-top: 9rem;
+	margin-bottom: 3rem;
+	margin-left: 2rem;
+	margin-right: 2rem;
+}
+
+/* LEFT SIDE - Form */
+.register-left {
+	flex: 1;
+	padding: 1.5rem;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-width: 0;
+}
+
+.register-left h2 {
+	font-size: 2.5rem;
+	margin-bottom: 0.8rem;
+	color: var(--text-dark);
+	text-align: center;
+}
+
+.register-left form {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 0.6rem;
+}
+
+.register-left form > div {
+	display: flex;
+	flex-direction: column;
+}
+
+.register-left label {
+	font-weight: 600;
+	margin-bottom: 0.5rem;
+	color: var(--text-dark);
+}
+
+.register-left input {
+	width: 100%;
+	padding: 0.75rem;
+	border: 2px solid rgba(138, 43, 226, 0.3);
+	border-radius: 10px;
+	font-size: 1rem;
+	background-color: white;
+	transition: all 0.3s ease;
+}
+
+.register-left input:focus {
+	outline: none;
+	border-color: #8b2be2;
+	background-color: white;
+	box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.1);
+}
+
+.register-left button {
+	width: 100%;
+	padding: 1rem;
+	background-color: var(--btn-dark);
+	color: var(--card-white);
+	border: none;
+	border-radius: 15px;
+	font-size: 1.2rem;
+	font-weight: 500;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+	margin-top: 0.5rem;
+}
+
+.register-left button:hover {
+	background-color: var(--text-dark);
+	transform: translateY(-2px);
+	box-shadow: 0 8px 20px rgba(255, 20, 147, 0.4);
+}
+
+/* RIGHT SIDE - Image with LAVENDER gradient */
+.register-right {
+	flex: 1;
+	background: linear-gradient(135deg, #e6d9ff 0%, #d9e9ff 50%, #ffe6f0 100%);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 1.5rem;
+	color: var(--text-dark);
+	min-width: 0;
+	overflow: hidden;
+}
+
+.register-illustration {
+	text-align: center;
+	position: relative;
+	width: 100%;
+	height: 100%;
+}
+
+.register-illustration h1 {
+	font-size: 2.5rem;
+	margin-bottom: 3.5rem;
+	font-weight: 700;
+	position: absolute;
+	top: 1.5rem;
+	left: 0;
+	right: 0;
+	z-index: 2;
+	color: var(--text-dark);
+}
+
+.register-illustration p {
+	font-size: 1rem;
+	opacity: 0.9;
+	position: absolute;
+	bottom: 1.8rem;
+	left: 0;
+	right: 0;
+	z-index: 2;
+	color: var(--text-dark);
+	font-weight: 400;
+}
+
+.register-logo {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 600px;
+	height: 600px;
+	opacity: 1;
+	object-fit: contain;
+	z-index: 0;
+}
+
+.login-link {
+	text-align: center;
+	margin-top: 1.5rem;
+	color: var(--text-light);
+}
+
+.login-link a {
+	color: #e65a1e;
+	text-decoration: none;
+	font-weight: 700;
+}
+
+.login-link a:hover {
+	text-decoration: underline;
+	color: #cc4d19;
+}
+
+/* =============================================
+   RESPONSIVE DESIGN - TABLET
+   ============================================= */
+
+@media (max-width: 1024px) {
+	/* Register Page: Adjust on tablet */
+	.register-card {
+		margin-left: 1rem;
+		margin-right: 1rem;
+	}
+
+	.register-left h2 {
+		font-size: 2rem;
+	}
+
+	.register-illustration h1 {
+		font-size: 2rem;
+	}
+
+	.register-logo {
+		width: 500px;
+		height: 500px;
+	}
+}
+
+/* =============================================
+   RESPONSIVE DESIGN - MOBILE
+   ============================================= */
+
+@media (max-width: 767px) {
+	/* Register Page: Stack vertically on mobile */
+	.register-card {
+		flex-direction: column;
+		margin: 6rem 1rem 2rem 1rem;
+		max-width: 500px;
+	}
+
+	.register-left {
+		padding: 1.5rem;
+		order: 2;
+	}
+
+	.register-left h2 {
+		font-size: 1.75rem;
+	}
+
+	.register-right {
+		order: 1;
+		min-height: 180px;
+		padding: 1rem;
+	}
+
+	.register-illustration h1 {
+		font-size: 1.5rem;
+		margin-bottom: 2rem;
+		top: 0.5rem;
+	}
+
+	.register-illustration p {
+		font-size: 0.85rem;
+		bottom: 0.5rem;
+	}
+
+	.register-logo {
+		width: 400px;
+		height: 400px;
+	}
+}

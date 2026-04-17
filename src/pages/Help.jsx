@@ -1,4 +1,5 @@
 import logo from "../assets/spa-stones.png";
+import "./Help.css";
 
 function Help() {
 	return (
@@ -29,16 +30,16 @@ function Help() {
 							<li>After logging in, click "Add Event"</li>
 							<li>Fill in event name, date, and time</li>
 							<li>Add description and location details</li>
-						<li>Use "Block dates on year view" to color-code events</li>
-					</ul>
-				</section>
+							<li>Use "Block dates on year view" to color-code events</li>
+						</ul>
+					</section>
 
-				<section>
-					<h3>Year View Calendar</h3>
-					<ul>
-						<li>Switch between Month and Year views</li>
-						<li>Click dates to color-block holidays or time off</li>
-						<li>Color categories: Personal, Holiday, Medical, Work</li>
+					<section>
+						<h3>Year View Calendar</h3>
+						<ul>
+							<li>Switch between Month and Year views</li>
+							<li>Click dates to color-block holidays or time off</li>
+							<li>Color categories: Personal, Holiday, Medical, Work</li>
 							<li>View all your events on the Dashboard</li>
 							<li>Click Edit to modify event details</li>
 							<li>Click Delete to remove events</li>
