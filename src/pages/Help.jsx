@@ -1,12 +1,14 @@
+import Footer from "../components/Footer";
 import logo from "../assets/spa-stones.png";
 import "./Help.css";
 
 function Help() {
 	return (
 		<div className="help-page">
-			<div className="help-container">
+			<main className="help-container">
 				{/* LEFT SIDE - Help Content */}
 				<div className="help-content-section">
+					<h2 className="help-page-title">Help &amp; Support</h2>
 					<section className="getting-started-card">
 						<h3>Getting Started</h3>
 						<p>
@@ -64,56 +66,10 @@ function Help() {
 						className="help-hero-image"
 					/>
 				</div>
-			</div>
+			</main>
 
 			{/* Footer */}
-			<footer className="footer">
-				<div className="footer-content">
-					<div className="footer-about">
-						<h3>
-							<strong>Event Planner</strong>
-						</h3>
-						<p>Your simple, beautiful event management solution.</p>
-					</div>
-					<div className="footer-links">
-						<h4>
-							<strong>Follow Us</strong>
-						</h4>
-						<div className="social-links">
-							<a
-								href="https://github.com"
-								aria-label="GitHub"
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								<span className="social-icon github-icon"></span> GitHub
-							</a>
-							<a
-								href="https://linkedin.com"
-								aria-label="LinkedIn"
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								<span className="social-icon linkedin-icon"></span> LinkedIn
-							</a>
-							<a
-								href="https://instagram.com"
-								aria-label="Instagram"
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								<span className="social-icon instagram-icon"></span> Instagram
-							</a>
-						</div>
-					</div>
-				</div>
-				<div className="footer-bottom">
-					<p>
-						© 2026 Event Planner | Developed by Gráinne Riordan | React Capstone
-						Project
-					</p>
-				</div>
-			</footer>
+			<Footer />
 		</div>
 	);
 }

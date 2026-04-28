@@ -11,7 +11,6 @@
 	flex-direction: column;
 	justify-content: space-between;
 	background: linear-gradient(180deg, #e8e5f2 0%, #d4e8f7 50%, #d1f4e0 100%);
-	overflow-x: hidden;
 	position: relative;
 }
 
@@ -27,10 +26,10 @@
 
 /* Form Section */
 .add-event-form-section {
-	max-width: 700px;
+	max-width: 580px;
 	width: 100%;
 	background: white;
-	padding: 2.5rem;
+	padding: 1.8rem 2rem;
 	border-radius: 30px;
 	box-shadow: 0 8px 24px rgba(99, 102, 241, 0.2);
 	position: relative;
@@ -39,10 +38,10 @@
 }
 
 .add-event-form-section h2 {
-	font-size: 2.5rem;
+	font-size: 2rem;
 	font-weight: 700;
 	text-align: center;
-	margin-bottom: 2rem;
+	margin-bottom: 1.5rem;
 	color: var(--text-dark);
 }
 
@@ -75,6 +74,7 @@
 	font-family: "Poppins", sans-serif;
 	background-color: white;
 	transition: all 0.3s ease;
+	box-sizing: border-box;
 }
 
 .add-event-form-section input:focus,
@@ -113,6 +113,7 @@
 	border-radius: 10px;
 	font-size: 1rem;
 	transition: all 0.3s ease;
+	box-sizing: border-box;
 }
 
 .date-field input:focus {
@@ -183,31 +184,54 @@
 	box-shadow: 0 0 0 3px rgba(255, 184, 148, 0.2);
 }
 
-/* Hero Image - HUGE Background Layer */
+/* Hero Image - fixed to bottom right */
 .add-event-hero-section {
 	position: fixed;
-	right: -250px;
-	top: 80px;
-	bottom: 80px;
+	left: 50%;
+	bottom: -100px;
+	transform: translateX(-50%);
 	z-index: 0;
 	pointer-events: none;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	overflow: hidden;
-	clip-path: inset(0);
 }
 
 .add-event-hero-image {
-	width: 2200px;
-	height: 2200px;
+	width: 1300px;
+	height: 1300px;
 	opacity: 0.95;
 	object-fit: contain;
 }
 
-/* =============================================
+/* Ensure footer covers the fixed hero image */
+.add-event-page .footer {
+	position: relative;
+	z-index: 100;
+	background: white;
+}
+
+/* ---------------------------------------------
+   RESPONSIVE DESIGN - TABLET
+   --------------------------------------------- */
+
+@media (max-width: 1024px) {
+	/* Add Event Page: Tablet optimization */
+	.add-event-container {
+		justify-content: center;
+		padding: 0 1.5rem;
+	}
+
+	.add-event-form-section {
+		margin-left: 0;
+		max-width: 600px;
+	}
+
+	.add-event-hero-section {
+		display: none;
+	}
+}
+
+/* ---------------------------------------------
    RESPONSIVE DESIGN - MOBILE
-   ============================================= */
+   --------------------------------------------- */
 
 @media (max-width: 767px) {
 	/* Add Event Page: Mobile optimization */
@@ -237,13 +261,19 @@
 		margin-bottom: 1rem;
 	}
 
-	.date-row {
+	.add-event-form-section .date-row {
 		flex-direction: column;
 		gap: 0 !important;
 	}
 
 	.date-field {
 		margin-bottom: 1rem;
+		width: 100%;
+	}
+
+	.date-field input {
+		width: 100%;
+		box-sizing: border-box;
 	}
 
 	.add-event-hero-section {

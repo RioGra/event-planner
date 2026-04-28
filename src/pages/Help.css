@@ -1,6 +1,6 @@
-/* =============================================
+/* -----------------------------
    HELP PAGE STYLES
-   ============================================= */
+   -------------------------------- */
 
 /* Help Page - Gradient background */
 .help-page {
@@ -51,6 +51,15 @@
 	text-align: center;
 }
 
+.help-page-title {
+	grid-column: 1 / -1;
+	font-size: 2.5rem;
+	font-weight: 700;
+	color: var(--text-dark);
+	margin-bottom: 1rem;
+	text-align: center;
+}
+
 .help-page section {
 	background: linear-gradient(135deg, #f3effb 0%, #eff6fc 50%, #fff5f9 100%);
 	padding: 1.5rem;
@@ -84,14 +93,14 @@
 	text-align: left;
 }
 
-.help-page h3 {
+.help-container h3 {
 	font-size: 1.8rem;
 	color: var(--text-dark);
 	margin-bottom: 1rem;
 	font-weight: 700;
 }
 
-.help-page p {
+.help-container p {
 	font-size: 1.2rem;
 	line-height: 1.7;
 	color: var(--text-dark);
@@ -155,9 +164,9 @@
 	object-fit: contain;
 }
 
-/* =============================================
+/*--------------------------------
    RESPONSIVE DESIGN - TABLET
-   ============================================= */
+   -------------------------------- */
 
 @media (max-width: 1024px) {
 	/* Help Page: Adjust on tablet */
@@ -193,9 +202,9 @@
 	}
 }
 
-/* =============================================
+/* --------------------------------
    RESPONSIVE DESIGN - MOBILE
-   ============================================= */
+   -------------------------------- */
 
 @media (max-width: 767px) {
 	/* Help Page: Mobile optimization */

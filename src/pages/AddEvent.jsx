@@ -1,14 +1,21 @@
-//import necessary hooks and context
 import { useState, useEffect } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, Navigate } from "react-router-dom";
 import { useEvents } from "../context/EventContext";
+import { useAuth } from "../context/AuthContext";
+import Footer from "../components/Footer";
 import logo from "../assets/spa-stones.png";
 import "./AddEvent.css";
 
-// AddEvent component for adding new events
+// AddEvent component for adding and editing events
 function AddEvent() {
 	const navigate = useNavigate();
-	const { id } = useParams(); //Get ID from URL
+	const { id } = useParams();
+	const { isLoggedIn } = useAuth();
+
+	// Redirect unauthenticated users to login
+	if (!isLoggedIn) {
+		return <Navigate to="/login" />;
+	}
 	const { events, addEvent, updateEvent } = useEvents(); //Get both and update function
 
 	//Create form state to hold input values (load from localStorage if available and not editing)
@@ -98,14 +105,15 @@ function AddEvent() {
 	return (
 		<div className="add-event-page">
 			<div className="add-event-container">
-				{/* LEFT SIDE - Form */}
+				{/* Form */}
 				<div className="add-event-form-section">
 					<h2>{id ? "Edit Event" : "Add New Event"}</h2>
 					<form onSubmit={handleSubmit}>
 						<div className="date-row">
 							<div className="date-field">
-								<label>Event Name:</label>
+								<label htmlFor="name">Event Name:</label>
 								<input
+									id="name"
 									type="text"
 									name="name"
 									value={formData.name}
@@ -116,8 +124,9 @@ function AddEvent() {
 							</div>
 
 							<div className="date-field">
-								<label>Location:</label>
+								<label htmlFor="location">Location:</label>
 								<input
+									id="location"
 									type="text"
 									name="location"
 									value={formData.location}
@@ -130,8 +139,9 @@ function AddEvent() {
 
 						<div className="date-row">
 							<div className="date-field">
-								<label>Start Date:</label>
+								<label htmlFor="date">Start Date:</label>
 								<input
+									id="date"
 									type="date"
 									name="date"
 									value={formData.date}
@@ -141,8 +151,9 @@ function AddEvent() {
 							</div>
 
 							<div className="date-field">
-								<label>End Date (optional):</label>
+								<label htmlFor="endDate">End Date (optional):</label>
 								<input
+									id="endDate"
 									type="date"
 									name="endDate"
 									value={formData.endDate}
@@ -154,8 +165,9 @@ function AddEvent() {
 
 						<div className="date-row">
 							<div className="date-field">
-								<label>Time:</label>
+								<label htmlFor="time">Time:</label>
 								<input
+									id="time"
 									type="time"
 									name="time"
 									value={formData.time}
@@ -165,6 +177,7 @@ function AddEvent() {
 							</div>
 
 							<div className="date-field">
+								{/* Checkbox uses its own onChange as it reads e.target.checked not e.target.value */}
 								<label className="checkbox-label">
 									<input
 										type="checkbox"
@@ -182,7 +195,9 @@ function AddEvent() {
 
 								{formData.blockYearView && (
 									<div className="color-picker-inline">
+										<label htmlFor="blockColor">Block colour:</label>
 										<select
+											id="blockColor"
 											name="blockColor"
 											value={formData.blockColor}
 											onChange={handleChange}
@@ -198,8 +213,9 @@ function AddEvent() {
 						</div>
 
 						<div>
-							<label>Description:</label>
+							<label htmlFor="description">Description:</label>
 							<textarea
+								id="description"
 								name="description"
 								value={formData.description}
 								onChange={handleChange}
@@ -213,25 +229,18 @@ function AddEvent() {
 					</form>
 				</div>
 
-				{/* RIGHT SIDE - Huge Hero Image */}
+				{/* Hero Image */}
 				<div className="add-event-hero-section">
 					<img
 						src={logo}
-						alt="Spa Stones"
+						alt=""
 						className="add-event-hero-image"
 					/>
 				</div>
 			</div>
 
 			{/* Footer */}
-			<footer className="footer">
-				<div className="footer-bottom">
-					<p>
-						© 2026 Event Planner | Developed by Gráinne Riordan | React Capstone
-						Project
-					</p>
-				</div>
-			</footer>
+			<Footer variant="simple" />
 		</div>
 	);
 }

@@ -1,12 +1,19 @@
 import { useState, useEffect } from "react";
 import { useEvents } from "../context/EventContext";
+import { useAuth } from "../context/AuthContext";
 import { Card, Row, Col } from "react-bootstrap";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams, Navigate } from "react-router-dom";
 import "./Dashboard.css";
 
 function Dashboard() {
 	const { events, deleteEvent } = useEvents();
+	const { isLoggedIn } = useAuth();
 	const [searchParams] = useSearchParams();
+
+	// Redirect unauthenticated users to login
+	if (!isLoggedIn) {
+		return <Navigate to="/login" />;
+	}
 
 	// Load view preferences from localStorage or use defaults
 	const [viewMode, setViewMode] = useState(() => {
@@ -65,10 +72,10 @@ function Dashboard() {
 
 	// Color options for blocking dates
 	const colorOptions = [
-		"#ffa07a", // 🟠 Light Coral (holidays/special)
-		"#ffb3d9", // 💗 Rose Pink (personal)
-		"#c9b3f5", // 💜 Bright Lavender (medical)
-		"#a8d5ba", // 🟢 Sage Green (work)
+		"#ffa07a", //  Light Coral (holidays/special)
+		"#ffb3d9", //  Rose Pink (personal)
+		"#c9b3f5", //  Bright Lavender (medical)
+		"#a8d5ba", //  Sage Green (work)
 		null, // Clear (no color) - LAST
 	];
 	// Function call when date is clicked - toggle selection
@@ -80,16 +87,34 @@ function Dashboard() {
 		}
 	};
 
-	// Filter events based on selected date
+	// Filter events based on selected date or time period
 	const filteredEvents = selectedDate
-		? events.filter((event) => {
-				const eventDay = new Date(event.date);
-				return (
-					eventDay.getDate() === selectedDate &&
-					eventDay.getMonth() === currentMonth &&
-					eventDay.getFullYear() === currentYear
-				);
-			})
+		? selectedDate === "today"
+			? events.filter((event) => {
+					const today = new Date();
+					const eventDate = new Date(event.date);
+					return (
+						eventDate.getDate() === today.getDate() &&
+						eventDate.getMonth() === today.getMonth() &&
+						eventDate.getFullYear() === today.getFullYear()
+					);
+				})
+			: selectedDate === "week"
+				? events.filter((event) => {
+						const today = new Date();
+						const weekFromNow = new Date(today);
+						weekFromNow.setDate(today.getDate() + 7);
+						const eventDate = new Date(event.date);
+						return eventDate >= today && eventDate <= weekFromNow;
+					})
+				: events.filter((event) => {
+						const eventDay = new Date(event.date);
+						return (
+							eventDay.getDate() === selectedDate &&
+							eventDay.getMonth() === currentMonth &&
+							eventDay.getFullYear() === currentYear
+						);
+					})
 		: events;
 
 	// Sort events by date (oldest first)
@@ -221,24 +246,13 @@ function Dashboard() {
 			const nextIndex = (currentIndex + 1) % colorOptions.length;
 			const nextColor = colorOptions[nextIndex];
 
-			console.log(
-				"🎨 Color Toggle:",
-				dateKey,
-				"From:",
-				currentColor,
-				"To:",
-				nextColor,
-			);
-
 			setBlockedDates((prev) => {
 				if (nextColor === null) {
 					// Remove color
 					const { [dateKey]: _, ...rest } = prev;
-					console.log("✅ Color cleared");
 					return rest;
 				} else {
 					// Set new color
-					console.log("✅ Color set");
 					return { ...prev, [dateKey]: nextColor };
 				}
 			});
@@ -367,257 +381,280 @@ function Dashboard() {
 
 	return (
 		<div className="dashboard-page">
-			<div className="dashboard-header">
-				<h2>My Dashboard</h2>
-				<p>Welcome back! Here's your overview.</p>
-			</div>
-			<div className="dashboard-container">
-				{/* Stat Cards Row */}
-				<div className="stats-row">
-					<div className="stat-card stat-card-total">
-						<div className="stat-number">{events.length}</div>
-						<div className="stat-label">Total Events</div>
-					</div>
-					<div className="stat-card stat-card-week">
-						<div className="stat-number">{getThisWeeksEvents()}</div>
-						<div className="stat-label">This Week</div>
-					</div>
-					<div className="stat-card stat-card-today">
-						<div className="stat-number">{getTodaysEvents()}</div>
-						<div className="stat-label">Today</div>
-					</div>
+			<main>
+				<div className="dashboard-header">
+					<h2>My Dashboard</h2>
+					<p>Welcome back! Here's your overview.</p>
 				</div>
-				{/* View Toggle Buttons */}
-				<div className="view-toggle">
-					<div className="view-toggle-left">
-						<button
-							className={`toggle-btn toggle-btn-month ${viewMode === "month" ? "active" : ""}`}
-							onClick={() => setViewMode("month")}
+				<div className="dashboard-container">
+					{/* Stat Cards Row - Click to filter events */}
+					<div className="stats-row">
+						<div
+							className="stat-card stat-card-total"
+							onClick={() => {
+								setViewMode("month");
+								setSelectedDate(null);
+							}}
+							title="Click to show all events"
 						>
-							Month View
-						</button>
-						<button
-							className={`toggle-btn toggle-btn-year ${viewMode === "year" ? "active" : ""}`}
-							onClick={() => setViewMode("year")}
+							<div className="stat-number">{events.length}</div>
+							<div className="stat-label">Total Events</div>
+						</div>
+						<div
+							className="stat-card stat-card-week"
+							onClick={() => {
+								setViewMode("month");
+								setSelectedDate("week");
+							}}
+							title="Click to show this week's events"
 						>
-							Year View
-						</button>
+							<div className="stat-number">{getThisWeeksEvents()}</div>
+							<div className="stat-label">This Week</div>
+						</div>
+						<div
+							className="stat-card stat-card-today"
+							onClick={() => {
+								setViewMode("month");
+								setSelectedDate("today");
+							}}
+							title="Click to show today's events"
+						>
+							<div className="stat-number">{getTodaysEvents()}</div>
+							<div className="stat-label">Today</div>
+						</div>
 					</div>
-					<Link
-						to="/add-event"
-						className="quick-add-btn"
-					>
-						+ Add Event
-					</Link>
-				</div>
-				<div className="dashboard-content">
-					{viewMode === "month" && (
-						<div className="calendar-panel">
-							<h3>
-								{getMonthName(currentMonth)} {currentYear}
-							</h3>
-							<div
-								style={{
-									display: "flex",
-									justifyContent: "space-between",
-									alignItems: "center",
-									marginBottom: "1rem",
-								}}
+					{/* View Toggle Buttons */}
+					<div className="view-toggle">
+						<div className="view-toggle-left">
+							<button
+								className={`toggle-btn toggle-btn-month ${viewMode === "month" ? "active" : ""}`}
+								onClick={() => setViewMode("month")}
 							>
-								<button
-									onClick={goToPreviousMonth}
+								Month View
+							</button>
+							<button
+								className={`toggle-btn toggle-btn-year ${viewMode === "year" ? "active" : ""}`}
+								onClick={() => setViewMode("year")}
+							>
+								Year View
+							</button>
+						</div>
+						<Link
+							to="/add-event"
+							className="quick-add-btn"
+						>
+							+ Add Event
+						</Link>
+					</div>
+					<div className="dashboard-content">
+						{viewMode === "month" && (
+							<div className="calendar-panel">
+								<div
 									style={{
-										background: "none",
-										border: "none",
-										fontSize: "1.5rem",
-										cursor: "pointer",
-										color: "#6b7280",
+										display: "flex",
+										justifyContent: "space-between",
+										alignItems: "center",
+										marginBottom: "1rem",
 									}}
 								>
-									◀
-								</button>
-								<h3>
-									{getMonthName(currentMonth)} {currentYear}
-								</h3>
-								<button
-									onClick={goToNextMonth}
-									style={{
-										background: "none",
-										border: "none",
-										fontSize: "1.5rem",
-										cursor: "pointer",
-										color: "#6b7280",
-									}}
-								>
-									▶
-								</button>
-							</div>
-							{/* Day headers: S M T W T F S */}
-							<div className="calendar-grid">
-								<div className="calendar-day-header">S</div>
-								<div className="calendar-day-header">M</div>
-								<div className="calendar-day-header">T</div>
-								<div className="calendar-day-header">W</div>
-								<div className="calendar-day-header">T</div>
-								<div className="calendar-day-header">F</div>
-								<div className="calendar-day-header">S</div>
-
-								{/* Empty cells for days before month starts */}
-								{Array.from(
-									{ length: new Date(currentYear, currentMonth, 1).getDay() },
-									(_, i) => (
-										<div
-											key={`empty-${i}`}
-											className="calendar-date empty"
-										></div>
-									),
-								)}
-
-								{/* Date cells: dynamically generated based on current month */}
-								{Array.from(
-									{ length: getDaysInMonth(currentMonth, currentYear) },
-									(_, i) => i + 1,
-								).map((day) => {
-									const today = new Date();
-									const isToday =
-										day === today.getDate() &&
-										currentMonth === today.getMonth() &&
-										currentYear === today.getFullYear();
-
-									return (
-										<div
-											key={day}
-											className={`calendar-date ${isToday ? "today" : ""} ${selectedDate === day ? "selected" : ""}`}
-											onClick={() => handleDateClick(day)}
-										>
-											{day}
-											{hasEventsOnDate(day) && (
-												<span className="event-dot"></span>
-											)}
-										</div>
-									);
-								})}
-							</div>
-
-							{/* Today's Events Section */}
-							<div className="today-section">
-								<h3>Today's Events</h3>
-								<div className="today-events-list">
-									{getTodaysEvents() === 0 ? (
-										<p className="no-events">No events scheduled for today</p>
-									) : (
-										events
-											.filter((event) => {
-												const eventDate = new Date(event.date);
-												const today = new Date();
-												return (
-													eventDate.getDate() === today.getDate() &&
-													eventDate.getMonth() === today.getMonth() &&
-													eventDate.getFullYear() === today.getFullYear()
-												);
-											})
-											.map((event) => (
-												<div
-													key={event.id}
-													className="today-event-item"
-												>
-													<strong>{event.name}</strong> • {event.time} •{" "}
-													{event.location}
-												</div>
-											))
-									)}
+									<button
+										onClick={goToPreviousMonth}
+										style={{
+											background: "none",
+											border: "none",
+											fontSize: "1.5rem",
+											cursor: "pointer",
+											color: "#6b7280",
+										}}
+									>
+										◀
+									</button>
+									<h3>
+										{getMonthName(currentMonth)} {currentYear}
+									</h3>
+									<button
+										onClick={goToNextMonth}
+										style={{
+											background: "none",
+											border: "none",
+											fontSize: "1.5rem",
+											cursor: "pointer",
+											color: "#6b7280",
+										}}
+									>
+										▶
+									</button>
 								</div>
-							</div>
+								{/* Day headers: S M T W T F S */}
+								<div className="calendar-grid">
+									<div className="calendar-day-header">S</div>
+									<div className="calendar-day-header">M</div>
+									<div className="calendar-day-header">T</div>
+									<div className="calendar-day-header">W</div>
+									<div className="calendar-day-header">T</div>
+									<div className="calendar-day-header">F</div>
+									<div className="calendar-day-header">S</div>
 
-							{/* Upcoming This Week Section */}
-							<div className="upcoming-section">
-								<h3>Upcoming This Week</h3>
-								<div className="upcoming-list">
-									{getThisWeeksEvents() === 0 ? (
-										<p className="no-events">No upcoming events this week</p>
-									) : (
-										events
-											.filter((event) => {
-												const today = new Date();
-												const weekFromNow = new Date(today);
-												weekFromNow.setDate(today.getDate() + 7);
-												const eventDate = new Date(event.date);
-												return eventDate >= today && eventDate <= weekFromNow;
-											})
-											.map((event) => {
-												const eventDate = new Date(event.date);
-												const dayName = eventDate.toLocaleDateString("en-US", {
-													weekday: "short",
-												});
-												const dayNum = eventDate.getDate();
-												return (
+									{/* Empty cells for days before month starts */}
+									{Array.from(
+										{ length: new Date(currentYear, currentMonth, 1).getDay() },
+										(_, i) => (
+											<div
+												key={`empty-${i}`}
+												className="calendar-date empty"
+											></div>
+										),
+									)}
+
+									{/* Date cells: dynamically generated based on current month */}
+									{Array.from(
+										{ length: getDaysInMonth(currentMonth, currentYear) },
+										(_, i) => i + 1,
+									).map((day) => {
+										const today = new Date();
+										const isToday =
+											day === today.getDate() &&
+											currentMonth === today.getMonth() &&
+											currentYear === today.getFullYear();
+
+										return (
+											<div
+												key={day}
+												className={`calendar-date ${isToday ? "today" : ""} ${selectedDate === day ? "selected" : ""}`}
+												onClick={() => handleDateClick(day)}
+											>
+												{day}
+												{hasEventsOnDate(day) && (
+													<span className="event-dot"></span>
+												)}
+											</div>
+										);
+									})}
+								</div>
+
+								{/* Today's Events Section */}
+								<div className="today-section">
+									<h3>Today's Events</h3>
+									<div className="today-events-list">
+										{getTodaysEvents() === 0 ? (
+											<p className="no-events">No events scheduled for today</p>
+										) : (
+											events
+												.filter((event) => {
+													const eventDate = new Date(event.date);
+													const today = new Date();
+													return (
+														eventDate.getDate() === today.getDate() &&
+														eventDate.getMonth() === today.getMonth() &&
+														eventDate.getFullYear() === today.getFullYear()
+													);
+												})
+												.map((event) => (
 													<div
 														key={event.id}
-														className="upcoming-item"
+														className="today-event-item"
 													>
-														{dayName} {dayNum} • {event.name} • {event.time}
+														<strong>{event.name}</strong> • {event.time} •{" "}
+														{event.location}
 													</div>
-												);
-											})
-									)}
+												))
+										)}
+									</div>
+								</div>
+
+								{/* Upcoming This Week Section */}
+								<div className="upcoming-section">
+									<h3>Upcoming This Week</h3>
+									<div className="upcoming-list">
+										{getThisWeeksEvents() === 0 ? (
+											<p className="no-events">No upcoming events this week</p>
+										) : (
+											events
+												.filter((event) => {
+													const today = new Date();
+													const weekFromNow = new Date(today);
+													weekFromNow.setDate(today.getDate() + 7);
+													const eventDate = new Date(event.date);
+													return eventDate >= today && eventDate <= weekFromNow;
+												})
+												.map((event) => {
+													const eventDate = new Date(event.date);
+													const dayName = eventDate.toLocaleDateString(
+														"en-US",
+														{
+															weekday: "short",
+														},
+													);
+													const dayNum = eventDate.getDate();
+													return (
+														<div
+															key={event.id}
+															className="upcoming-item"
+														>
+															{dayName} {dayNum} • {event.name} • {event.time}
+														</div>
+													);
+												})
+										)}
+									</div>
 								</div>
 							</div>
-						</div>
-					)}
+						)}
 
-					{viewMode === "year" && renderYearView()}
+						{viewMode === "year" && renderYearView()}
 
-					{/* 👇 RIGHT PANEL - Events (only show in month view) */}
-					{viewMode === "month" && (
-						<div className="event-list-panel">
-							<h3> My Events</h3>
+						{/* RIGHT PANEL - Events list (month view only) */}
+						{viewMode === "month" && (
+							<div className="event-list-panel">
+								<h3> My Events</h3>
 
-							{/* Filter events based on selected date*/}
+								{/* Filter events based on selected date*/}
 
-							{sortedEvents.length === 0 ? (
-								<p>No events yet. Add your first event!</p>
-							) : (
-								sortedEvents.map((event) => (
-									<Card
-										key={event.id}
-										className="event-card"
-									>
-										<Card.Body>
-											<Card.Title>{event.name}</Card.Title>
-											<Card.Text>
-												<strong>Date:</strong> {event.date}
-											</Card.Text>
-											<Card.Text>
-												<strong>Time:</strong> {event.time}
-											</Card.Text>
-											<Card.Text>
-												<strong>Description:</strong> {event.description}
-											</Card.Text>
-											<Card.Text>
-												<strong>Location:</strong> {event.location}
-											</Card.Text>
-											<div className="event-card-buttons">
-												<Link
-													to={`/add-event/${event.id}`}
-													className="btn-edit"
-												>
-													Edit
-												</Link>
-												<button
-													onClick={() => handleDelete(event.id)}
-													className="btn-delete"
-												>
-													Delete
-												</button>
-											</div>
-										</Card.Body>
-									</Card>
-								))
-							)}
-						</div>
-					)}
+								{sortedEvents.length === 0 ? (
+									<p>No events yet. Add your first event!</p>
+								) : (
+									sortedEvents.map((event) => (
+										<Card
+											key={event.id}
+											className="event-card"
+										>
+											<Card.Body>
+												<Card.Title>{event.name}</Card.Title>
+												<Card.Text>
+													<strong>Date:</strong> {event.date}
+												</Card.Text>
+												<Card.Text>
+													<strong>Time:</strong> {event.time}
+												</Card.Text>
+												<Card.Text>
+													<strong>Description:</strong> {event.description}
+												</Card.Text>
+												<Card.Text>
+													<strong>Location:</strong> {event.location}
+												</Card.Text>
+												<div className="event-card-buttons">
+													<Link
+														to={`/add-event/${event.id}`}
+														className="btn-edit"
+													>
+														Edit
+													</Link>
+													<button
+														onClick={() => handleDelete(event.id)}
+														className="btn-delete"
+													>
+														Delete
+													</button>
+												</div>
+											</Card.Body>
+										</Card>
+									))
+								)}
+							</div>
+						)}
+					</div>
 				</div>
-			</div>
+			</main>
 		</div>
 	);
 }

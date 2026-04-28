@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import Footer from "../components/Footer";
 import logo from "../assets/spa-stones.png";
 import "./Login.css";
 
@@ -25,6 +26,7 @@ function Login() {
 		});
 	};
 
+	// handleSubmit runs when user clicks Login and checks credentials
 	const handleSubmit = (e) => {
 		e.preventDefault();
 
@@ -42,14 +44,14 @@ function Login() {
 
 	return (
 		<div className="login-page">
-			<div className="login-card">
+			<main className="login-card">
 				{/* LEFT SIDE - Image/Illustration */}
 				<div className="login-left">
 					<div className="login-illustration">
 						<h1>Welcome Back!</h1>
 						<img
 							src={logo}
-							alt="Logo"
+							alt="Spa Stones"
 							className="login-logo"
 						/>
 						<p>Plan your events with ease and intention</p>
@@ -62,8 +64,9 @@ function Login() {
 
 					<form onSubmit={handleSubmit}>
 						<div>
-							<label>Email or Username:</label>
+							<label htmlFor="username">Email or Username:</label>
 							<input
+								id="username"
 								type="text"
 								name="username"
 								value={formData.username}
@@ -73,8 +76,9 @@ function Login() {
 							/>
 						</div>
 						<div>
-							<label>Password:</label>
+							<label htmlFor="password">Password:</label>
 							<input
+								id="password"
 								type="password"
 								name="password"
 								value={formData.password}
@@ -88,19 +92,12 @@ function Login() {
 					</form>
 
 					<p className="register-link">
-						Don't have an account? <a href="/register">Register here</a>
+						Don't have an account? <Link to="/register">Register here</Link>
 					</p>
 				</div>
-			</div>
+			</main>
 			{/* Footer */}
-			<footer className="footer">
-				<div className="footer-bottom">
-					<p>
-						© 2026 Event Planner | Developed by Gráinne Riordan | React Capstone
-						Project
-					</p>
-				</div>
-			</footer>
+			<Footer variant="simple" />
 		</div>
 	);
 }

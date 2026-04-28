@@ -12,8 +12,8 @@ import { AuthProvider } from "./context/AuthContext";
 function App() {
 	return (
 		<BrowserRouter>
-			<AuthProvider> 
-				<EventProvider>
+			<AuthProvider> {/* Makes user login data available to entire app */}
+				<EventProvider> {/* Makes event data available to entire app */}
 					<div className="App">
 						<Header />
 						<div className="content">

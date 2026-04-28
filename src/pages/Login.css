@@ -1,6 +1,6 @@
-/* =============================================
+/* ---------------------------------
    LOGIN PAGE STYLES
-   ============================================= */
+   --------------------------------- */
 
 /* Login Page - User authentication form */
 .login-page {
@@ -16,101 +16,21 @@
 	overflow: hidden;
 }
 
-.login-page h2 {
-	font-size: 2rem;
-	font-weight: 700;
-	color: white;
-	margin-bottom: 2rem;
-	z-index: 2;
-}
-
-.login-page form {
-	max-width: 450px;
-	width: 100%;
-	background: var(--card-white);
-	padding: 2.5rem;
-	border-radius: 30px;
-	box-shadow: 0 12px 40px rgba(138, 43, 226, 0.3);
-	display: flex;
-	flex-direction: column;
-	z-index: 2;
-}
-
-.login-page form > div {
-	margin-bottom: 1.5rem;
-}
-
-.login-page label {
-	font-weight: 600;
-	color: var(--text-dark);
-	margin-bottom: 0.5rem;
-	display: block;
-}
-
-.login-page input {
-	width: 100%;
-	padding: 0.75rem;
-	border: 2px solid rgba(138, 43, 226, 0.3);
-	border-radius: 10px;
-	font-size: 1rem;
-	font-family: "Poppins", sans-serif;
-	transition: all 0.3s ease;
-}
-
-.login-page input:focus {
-	outline: none;
-	border-color: #8b2be2;
-	box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.1);
-}
-
-.login-page button {
-	width: 100%;
-	padding: 1rem;
-	background: linear-gradient(135deg, #ff1493 0%, #8b2be2 100%);
-	color: white;
-	border: none;
-	border-radius: 15px;
-	font-size: 1.1rem;
-	font-weight: 700;
-	cursor: pointer;
-	transition: all 0.3s ease;
-}
-
-.login-page button:hover {
-	transform: translateY(-2px);
-	box-shadow: 0 8px 20px hwb(328 12% 57% / 0.4);
-}
-
-.login-page > p {
-	margin-top: 1.5rem;
-	color: var(--text-dark);
-	font-weight: 500;
-	z-index: 2;
-}
-
-.login-page a {
-	color: #8b2be2;
-	font-weight: 700;
-	text-decoration: none;
-}
-
-.login-page a:hover {
-	text-decoration: underline;
-}
-
-/* LOGIN SPLIT-SCREEN CARD */
+/* --------------------------------
+   LOGIN SPLIT-SCREEN CARD
+   -------------------------------- */
 
 /* Main card container with shadow */
 .login-card {
 	display: flex;
 	width: 100%;
 	max-width: 1100px;
-	min-height: 600px;
 	background: white;
 	border-radius: 20px;
 	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
 	overflow: hidden;
 	margin-top: 9rem;
+	margin-bottom: 3rem;
 	margin-left: 2rem;
 	margin-right: 2rem;
 }
@@ -139,6 +59,7 @@
 	font-size: 2.5rem;
 	margin-bottom: 3.5rem;
 	font-weight: 700;
+	color: var(--text-dark);
 	position: absolute;
 	top: -1.5rem;
 	left: 0;
@@ -147,19 +68,19 @@
 }
 
 .login-illustration p {
-	font-size: 1.2rem;
-	opacity: 0.9;
+	font-size: 1rem;
 	position: absolute;
 	bottom: -3rem;
 	left: 0;
 	right: 0;
 	z-index: 2;
+	color: var(--text-medium);
 }
 
 /* RIGHT SIDE - Login Form */
 .login-right {
 	flex: 1;
-	padding: 3rem;
+	padding: 1.5rem;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -168,7 +89,8 @@
 
 .login-right h2 {
 	font-size: 2rem;
-	margin-bottom: 2rem;
+	font-weight: 700;
+	margin-bottom: 0.8rem;
 	color: var(--text-dark);
 	text-align: center;
 }
@@ -178,8 +100,8 @@
 	top: 57%;
 	left: 50%;
 	transform: translate(-50%, -50%);
-	width: 600px;
-	height: 600px;
+	width: 500px;
+	height: 500px;
 	opacity: 1;
 	object-fit: contain;
 	z-index: 0;
@@ -188,7 +110,8 @@
 .login-right form {
 	display: flex;
 	flex-direction: column;
-	gap: 1.5rem;
+	gap: 0.6rem;
+	padding: 2.5rem;
 }
 
 .login-right form > div {
@@ -237,23 +160,48 @@
 .register-link {
 	text-align: center;
 	margin-top: 1.5rem;
-	color: var(--text-light);
+	color: var(--text-medium);
 }
 
 .register-link a {
-	color: var(--btn-dark);
+	color: #b03a0e;
 	text-decoration: none;
 	font-weight: 700;
 }
 
 .register-link a:hover {
 	text-decoration: underline;
-	color: var(--text-dark);
+	color: #8f2e0a;
 }
 
-/* =============================================
+/* --------------------------------
+   RESPONSIVE DESIGN - TABLET
+   -------------------------------- */
+
+@media (max-width: 1024px) {
+	/* Login Page: Adjust on tablet */
+	.login-card {
+		margin-left: 1rem;
+		margin-right: 1rem;
+	}
+
+	.login-right h2 {
+		font-size: 1.75rem;
+	}
+
+	.login-illustration h1 {
+		font-size: 2rem;
+	}
+
+	.login-logo {
+		width: 500px;
+		height: 500px;
+	}
+}
+
+/* --------------------------------
    RESPONSIVE DESIGN - MOBILE
-   ============================================= */
+   -------------------------------- */
 
 @media (max-width: 767px) {
 	/* Login Page: Stack vertically on mobile */
@@ -263,15 +211,22 @@
 	}
 
 	.login-left {
-		min-height: 200px;
+		min-height: 300px;
 	}
 
 	.login-illustration h1 {
 		font-size: 1.8rem;
+		top: 1rem;
 	}
 
 	.login-illustration p {
 		font-size: 1rem;
+		bottom: 1rem;
+	}
+
+	.login-logo {
+		width: 350px;
+		height: 350px;
 	}
 
 	.login-right {

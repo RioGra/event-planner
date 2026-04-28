@@ -1,7 +1,7 @@
-// import necessary hooks and context
-import { useState } from "react"; // for managing form input state
-import { UNSAFE_useFogOFWarDiscovery, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import Footer from "../components/Footer";
 import logo from "../assets/spa-stones.png";
 import "./Register.css";
 
@@ -32,95 +32,99 @@ function Register() {
 	const handleSubmit = (e) => {
 		e.preventDefault();
 
-		const result = register(formData); //Save user to AuthContext
-		//If registration successful, show message and go to login page
+		const result = register(formData);
 		if (result.success) {
 			alert(result.message);
-			navigate("/login"); // Redirect to login page
+			navigate("/login");
+		} else {
+			alert(result.message);
 		}
 	};
 
 	return (
 		<div className="register-page">
-        <div className="register-card">
+			<main className="register-card">
+				<div className="register-left">
+					<h2>Create Account</h2>
 
-<div className="register-left"> 
-			<h2>Create Account</h2>
-			
-			{/* Form submission triggers handleSubmit function*/}
-			<form onSubmit={handleSubmit}>
-				<div>
-					<label>Name:</label>
-					<input
-						type="text"
-						name="name"
-						value={formData.name}
-						onChange={handleChange}
-						placeholder="Enter your name"
-						required
-					/>
+					{/* Form submission triggers handleSubmit function*/}
+					<form onSubmit={handleSubmit}>
+						<div>
+							<label htmlFor="name">Name:</label>
+							<input
+								id="name"
+								type="text"
+								name="name"
+								value={formData.name}
+								onChange={handleChange}
+								placeholder="Enter your name"
+								required
+							/>
+						</div>
+
+						<div>
+							<label htmlFor="email">Email:</label>
+							<input
+								id="email"
+								type="email"
+								name="email"
+								value={formData.email}
+								onChange={handleChange}
+								placeholder="Enter your email"
+								required
+							/>
+						</div>
+
+						<div>
+							<label htmlFor="username">Username:</label>
+							<input
+								id="username"
+								type="text"
+								name="username"
+								value={formData.username}
+								onChange={handleChange}
+								placeholder="Choose a username"
+								required
+							/>
+						</div>
+
+						<div>
+							<label htmlFor="password">Password:</label>
+							<input
+								id="password"
+								type="password"
+								name="password"
+								value={formData.password}
+								onChange={handleChange}
+								placeholder="Choose a password"
+								required
+							/>
+						</div>
+						{/* Submit button - triggers form onSubmit */}
+						<button type="submit">Register</button>
+					</form>
+					<p className="login-link">
+						Already have an account? <Link to="/login">Login here</Link>
+					</p>
 				</div>
 
-				<div>
-					<label>Email:</label>
-					<input
-						type="email"
-						name="email"
-						value={formData.email}
-						onChange={handleChange}
-						placeholder="Enter your email"
-						required
-					/>
+				{/* RIGHT SIDE - Image/Illustration */}
+				<div className="register-right">
+					<div className="register-illustration">
+						<h1>Join Us!</h1>
+						<img
+							src={logo}
+							alt="Spa Stones"
+							className="register-logo"
+						/>
+						<p>Start planning your perfect events</p>
+					</div>
 				</div>
+			</main>
 
-				<div>
-					<label>Username:</label>
-					<input
-						type="text"
-						name="username"
-						value={formData.username}
-						onChange={handleChange}
-						placeholder="Choose a username"
-						required
-					/>
-				</div>
-
-				<div>
-					<label>Password:</label>
-					<input
-						type="password"
-						name="password"
-						value={formData.password}
-						onChange={handleChange}
-						placeholder="Choose a password"
-						required
-					/>
-				</div>
-				{/* Submit button - triggers form onSubmit */}
-				<button type="submit">Register</button>
-			</form>
- <p className="login-link">
-          Already have an account? <a href="/login">Login here</a>
-        </p>
-      </div>
-
-      {/* RIGHT SIDE - Image/Illustration */}
-      <div className="register-right">
-        <div className="register-illustration">
-          <h1>Join Us!</h1>
-          <img src={logo} alt="Spa Stones" className="register-logo" />
-          <p>Start planning your perfect events</p>
+			{/* Footer */}
+			<Footer variant="simple" />
 		</div>
-	</div>
-	</div>
-		
-	{/* Footer */}
-	<footer className="footer">
-		<div className="footer-bottom">
-			<p>© 2026 Event Planner | Developed by Gráinne Riordan | React Capstone Project</p>
-		</div>
-	</footer>
-</div>
 	);
 }
 
